@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193d58"><title>JLPT N1 · 매일 학습</title>
+<style>
+:root{font:16px/1.6 system-ui,sans-serif;color:#19364c;background:#f3f6f9}*{box-sizing:border-box}body{margin:0}header{background:#193d58;color:white;padding:1.3rem 1rem}header>div,main{max-width:720px;margin:auto}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:1.65rem}h2{font-size:1.35rem}h3{font-size:1.15rem}header p{margin:0;color:#e0edf4}main{padding:1rem 1rem 3rem}.card,section{background:white;border:1px solid #d6e2ea;border-radius:14px;padding:1rem;margin-bottom:1rem}.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.muted,small{color:#4a677a}button,input,select,textarea{font:inherit;color:inherit}button,input[type=date],select{background:white;border:1px solid #91a9b9;border-radius:8px;padding:.42rem .6rem;min-height:44px}button{cursor:pointer}button.primary{background:#193d58;color:white}a{color:inherit}.entry{padding:.8rem 0;border-top:1px solid #e1e8ec}.entry:last-child{padding-bottom:0}.ja{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}.term{font-weight:750;font-size:1.15rem}.state{margin-top:.35rem}details{margin-top:.35rem}summary{cursor:pointer;font-weight:650}fieldset{border:1px solid #d6e2ea;border-radius:8px;margin:.8rem 0;padding:.7rem}fieldset label{display:block;padding:.2rem 0;cursor:pointer}.right{color:#146740}.wrong{color:#a3272a}.passage{white-space:pre-wrap;line-height:1.85;background:#f1f6f9;padding:.8rem;border-radius:8px}.answer{padding:.4rem 0}textarea{width:100%}.spaced{margin-top:.8rem}#lesson[aria-busy=true]{opacity:.55}footer{color:#4a677a}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3a809d;outline-offset:2px}
+</style></head>
+<body><header><div><h1>JLPT N1 · 매일 학습</h1><p>어휘·문법·짧은 독해를 풀고, 틀린 것만 다시 보기</p></div></header>
+<main><div class="card"><div class="row"><label for="study-date">학습 날짜 (일본)</label><input type="date" id="study-date" min="2026-12-07"><button id="today" type="button">오늘</button></div><p class="muted spaced" id="status" role="status"></p><div class="row" id="recall-tools" hidden><label><input type="checkbox" id="recall"> 뜻·예문 가리기</label><label><input type="checkbox" id="review"> 미완료만 보기</label></div></div><noscript><p>학습 자료를 표시하려면 JavaScript를 켜 주세요.</p></noscript><div id="lesson"></div><footer>체크 기록은 현재 브라우저에만 저장됩니다. 다른 기기에는 자동으로 옮겨지지 않아요. · <a href="../jlpt-n2-study/index.html">N2 문제집</a></footer></main>
+<script>
+"use strict";
+const get = id=>document.getElementById(id), lesson=get("lesson"), dateInput=get("study-date"), status=get("status");
+const jst=()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const val=k=>p.find(x=>x.type===k).value;return val("year")+"-"+val("month")+"-"+val("day")};
+const shift=(date,n)=>new Date(Date.parse(date+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
+const valid=date=>/^\d{4}-\d{2}-\d{2}$/.test(date);
+const prefix="jlpt-n1-v1:";
+const memory={};let storageWarning=false;
+function read(key,def){if(Object.hasOwn(memory,key))return memory[key];try{const v=localStorage.getItem(prefix+key);return v===null?def:JSON.parse(v)}catch{return def}}
+function save(key,value){memory[key]=value;try{localStorage.setItem(prefix+key,JSON.stringify(value))}catch{if(!storageWarning){storageWarning=true;status.textContent+=" 브라우저 저장을 사용할 수 없어 이 탭에서만 기록됩니다."}}}
+function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node}
+function ja(tag,cls,txt){const node=el(tag,[cls,"ja"].join(" "),txt);node.lang="ja";return node}
+let current=null,request=0;const cache=new Map();const states=["미암기","복습 필요","암기 완료"];
+function entry(item,group,index,container,counters){
+ const key=current.date+":"+group+":"+index;
+ const line=el("article","entry");line.append(ja("div","term",item.word||item.pattern));
+ const details=el("div");details.hidden=get("recall").checked;
+ if(details.hidden){const reveal=el("button","","뜻 보기");reveal.type="button";reveal.onclick=()=>{details.hidden=false;reveal.remove()};line.append(reveal)}
+ details.append(el("div","muted",[item.reading,item.hanja,item.rule].filter(Boolean).join(" · ")),el("div","",item.meaning),ja("div","",item.example),el("small","",item.translation));line.append(details);
+ const lab=el("label","state","상태 ");const sel=el("select");sel.setAttribute("aria-label",(item.word||item.pattern)+" 암기 상태");
+ const val=read(key,0);for(const [i,name] of states.entries()){const opt=el("option","",name);opt.value=i;opt.selected=i===val;sel.append(opt)}
+ counters[val]=(counters[val]||0)+1;
+ sel.onchange=()=>{save(key,Number(sel.value));if(get("review").checked)render();else updateCount()};
+ lab.append(sel);line.append(lab);if(!get("review").checked||val!==2)container.append(line);
+}
+function updateCount(){if(!current||!get("count"))return;const a=[0,0,0]; for(const group of ["vocab","grammar"])current[group].forEach((_,i)=>a[read(current.date+":"+group+":"+i,0)]++);get("count").textContent="암기 완료 "+a[2]+" / "+a.reduce((x,y)=>x+y,0)+" · 복습 필요 "+a[1]+" · 미암기 "+a[0]}
+function render(){
+ if(!current)return;lesson.replaceChildren();
+ const heading=el("section");heading.append(el("div","muted",current.date),el("h2","",current.theme));const count=el("p","muted");count.id="count";heading.append(count);lesson.append(heading);
+ for(const [group,title] of [["vocab","어휘"],["grammar","문법"]]){const section=el("section");section.append(el("h2","",title));const a=[0,0,0];current[group].forEach((item,i)=>entry(item,group,i,section,a));if(get("review").checked&&a[2]===current[group].length)section.append(el("p","muted","이 영역은 모두 암기 완료했어요."));lesson.append(section)}
+ updateCount();
+ if(current.reading){const s=el("section");s.append(el("h2","","짧은 독해"),ja("p","passage",current.reading.passage),ja("p","",current.reading.question));const d=el("details");d.append(el("summary","","독해 정답·근거"),el("div","answer",current.reading.answer));s.append(d);lesson.append(s)}
+ if(current.quiz.length){const section=el("section"), form=el("form"), date=current.date, qs=current.quiz;section.append(el("h2","","미니 테스트"));
+ const results=[];qs.forEach((q,i)=>{const field=el("fieldset");field.append(ja("legend","",String(i+1)+". "+q.question));q.choices.forEach((choice,j)=>{const lab=ja("label","");const radio=el("input");radio.type="radio";radio.name="q"+i;radio.value=j;radio.checked=read(date+":q"+i,-1)===j;radio.onchange=()=>save(date+":q"+i,j);lab.append(radio,document.createTextNode(" "+choice));field.append(lab)});
+ const res=el("div","answer");res.hidden=true;field.append(res);results.push(res);form.append(field)});
+ const actions=el("div","row");const grade=el("button","primary","채점하기");grade.type="submit";const copy=el("button","","결과 복사");copy.type="button";copy.hidden=true;const summary=el("p","muted spaced");summary.setAttribute("role","status");const report=el("textarea","");report.setAttribute("aria-label","복사할 학습 결과");report.readOnly=true;report.hidden=true;
+ actions.append(grade,copy);form.append(actions,summary,report);let reportText="";
+ form.onsubmit=event=>{event.preventDefault();let correct=0,n=0;const wrong=[];qs.forEach((q,i)=>{const got=read(date+":q"+i,-1),res=results[i];if(got>=0)n++;if(got===q.answer)correct++;else wrong.push(String(i+1));res.hidden=false;res.className="answer "+(got===q.answer?"right":"wrong");res.textContent=(got===q.answer?"정답":got<0?"미응답":"오답")+" · 정답: "+q.choices[q.answer]+" · "+q.explanation});
+ summary.textContent=correct+"/"+qs.length+" 정답"+(n<qs.length?" · 미응답 "+(qs.length-n)+"개":"");const review=[];for(const group of ["vocab","grammar"])current[group].forEach((item,i)=>{if(read(date+":"+group+":"+i,0)!==2)review.push(item.word||item.pattern)});reportText="JLPT N1 "+date+" · "+current.theme+"\n미니 테스트 "+summary.textContent+"\n다시 볼 문제: "+(wrong.join(", ")||"없음")+"\n다시 볼 어휘·문법: "+(review.join(", ")||"없음");copy.hidden=false;report.hidden=true};
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(reportText);copy.textContent="복사했어요"}catch{report.hidden=false;report.value=reportText;report.select()}};section.append(form);lesson.append(section)}
+}
+function isLesson(s,date){return s&&s.date===date&&typeof s.theme==="string"&&Array.isArray(s.vocab)&&Array.isArray(s.grammar)&&Array.isArray(s.quiz)}
+async function retrieve(date){if(cache.has(date))return cache.get(date);try{const r=await fetch("./lessons/"+date+".json",{cache:"no-store"});if(!r.ok)return null;const obj=await r.json();if(!isLesson(obj,date))return null;cache.set(date,obj);return obj}catch{return null}}
+async function load(date,fallback){if(!valid(date))return;const marker=++request;status.textContent="학습 자료를 여는 중…";lesson.setAttribute("aria-busy","true");let found=await retrieve(date);if(fallback&&!found){for(let back=1;back<=7&&!found;back++){const prev=shift(date,-back);if(prev<dateInput.min)break;found=await retrieve(prev);if(marker!==request)return}}
+ if(marker!==request)return;lesson.setAttribute("aria-busy","false");current=found;lesson.replaceChildren();get("recall-tools").hidden=!found;
+ if(!found){status.textContent=date+" 학습 자료를 찾을 수 없어요. 아직 올라오지 않았거나 연결에 문제가 있을 수 있어요.";return}
+ dateInput.value=found.date;status.textContent=(found.date!==date?"오늘 자료가 아직 없어 최근 학습을 표시합니다. ":"")+"체크는 항목마다 저장돼요.";render()}
+ function preferred(){return jst()<dateInput.min?dateInput.min:jst()}dateInput.max=preferred();dateInput.value=dateInput.max;
+ dateInput.onchange=()=>load(dateInput.value,false);get("today").onclick=()=>{dateInput.max=preferred();dateInput.value=dateInput.max;load(dateInput.value,true)};
+ get("recall").onchange=render;get("review").onchange=render;
+ load(dateInput.value,true);
+</script></body></html>
