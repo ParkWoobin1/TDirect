@@ -1,0 +1,43 @@
+name: Deploy JLPT study PWA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'jlpt-n2-study/**'
+      - '.github/workflows/jlpt-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: jlpt-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build versioned offline application
+        run: python3 jlpt-n2-study/build-pwa.py
+      - name: Check deployment artifact
+        run: |
+          test -s _jlpt_site/jlpt-n2-study/index.html
+          test -s _jlpt_site/jlpt-n2-study/version.json
+          test -s _jlpt_site/jlpt-n2-study/sw.js
+          test -s _jlpt_site/jlpt-n2-study/icon-512.png
+          node --check _jlpt_site/jlpt-n2-study/sw.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _jlpt_site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish JLPT PWA
+        id: deployment
+        uses: actions/deploy-pages@v4
