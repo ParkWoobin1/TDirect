@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
       - name: Build versioned offline application
         run: python3 jlpt-n2-study/build-pwa.py
       - name: Check deployment artifact
@@ -28,6 +27,7 @@ jobs:
           test -s _jlpt_site/jlpt-n2-study/sw.js
           test -s _jlpt_site/jlpt-n2-study/icon-512.png
           node --check _jlpt_site/jlpt-n2-study/sw.js
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _jlpt_site
