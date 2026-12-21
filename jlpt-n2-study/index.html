@@ -181,7 +181,46 @@
 #kg-app-2 .kg-warn{color:#98432c;font-size:12px;margin:5px 0}
 @media(max-width:480px){#kg-app-2{padding:10px}#kg-app-2 .kg-options{grid-template-columns:1fr}#kg-app-2 .kg-card{padding:12px 9px}}
 
-</style></head><body><header><div class="wrap"><h1>JLPT N2 연상 암기 문제집</h1><p>623개 어휘 · 42세트 · 독해 126문제 · 5개씩 인출 학습</p></div></header><main class="wrap"><section class="pwa-panel" aria-label="앱 관리"><div class="pwa-top"><div><strong>앱 업데이트 및 학습 기록</strong><div id="pwa-version" class="pwa-small"></div><div id="pwa-status" class="pwa-small" role="status" aria-live="polite"></div></div><button type="button" id="pwa-check">업데이트 확인</button></div><details><summary>학습 기록 백업 · 복원</summary><p>학습 진도, 오답, 독해, 간격 복습 기록을 기기에 파일로 저장합니다. 다른 기기나 주소로 옮길 때 백업 파일을 복원하세요.</p><div id="pwa-count" class="pwa-small"></div><div class="pwa-actions"><button type="button" id="pwa-export">백업 파일 저장</button><button type="button" id="pwa-import">백업 파일 복원</button><input type="file" id="pwa-file" accept=".json,application/json" hidden></div><details><summary>파일 저장이 안 될 경우: 텍스트 백업</summary><textarea id="pwa-text" rows="4" placeholder="백업 내용을 복사하거나 여기에 붙여넣으세요."></textarea><div class="pwa-actions"><button type="button" id="pwa-copy">백업 텍스트 표시·복사</button><button type="button" id="pwa-paste">텍스트 복원</button></div></details><p id="pwa-backup-msg" role="status" aria-live="polite"></p></details></section><details class="kg-panel" id="kanji-grammar-study-2" open>
+#lesson56-grammar{background:#fff;border:1px solid #d4e2ea;border-radius:14px;margin:14px 0;overflow:hidden;color:#243748}
+#lesson56-grammar>summary{padding:15px 16px;background:#edf4f8;color:#193d58;font-size:18px;font-weight:800;cursor:pointer}
+#kg-app-56{padding:14px}
+#kg-app-56 .kg-note{font-size:13px;color:#527084;margin:0 0 12px}
+#kg-app-56 .kg-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#kg-app-56 .kg-row label{font-size:13px;font-weight:700}
+#kg-app-56 button,#kg-app-56 select{border:1px solid #b8cfdd;border-radius:9px;background:white;color:#244e66;padding:10px 12px;font-size:14px;min-height:43px;cursor:pointer;font-weight:650}
+#kg-app-56 button:disabled{opacity:.45;cursor:default}
+#kg-app-56 button.kg-primary{background:#226b95;border-color:#226b95;color:#fff}
+#kg-app-56 .kg-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#kg-app-56 .kg-metric{background:#eef5f9;border-radius:9px;text-align:center;padding:9px 5px;color:#45657a;font-size:12px}
+#kg-app-56 .kg-metric b{display:block;color:#193d58;font-size:20px;font-variant-numeric:tabular-nums}
+#kg-app-56 .kg-card{border:1px solid #d1e0e9;border-radius:12px;padding:15px 12px;margin:10px 0}
+#kg-app-56 .kg-counter{font-size:13px;color:#54778b;font-weight:750;margin-bottom:8px}
+#kg-app-56 .kg-question{font-size:clamp(19px,4.6vw,23px);line-height:1.85;color:#183f58;overflow-wrap:anywhere;margin:0 0 15px}
+#kg-app-56 .kg-blank{display:inline-block;border-bottom:2px solid #4388ad;min-width:2em;text-align:center;color:#27698b;padding:0 4px}
+#kg-app-56 .kg-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#kg-app-56 .kg-options button{min-height:58px;text-align:left;font-size:15px;font-weight:550;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
+#kg-app-56 .kg-options button span{font-size:12px;font-weight:800;color:#55788c}
+#kg-app-56 button.kg-selected{background:#e6f2fc;border:2px solid #2675a1;padding:9px 11px}
+#kg-app-56 button.kg-correct{background:#e5f6ec;border:2px solid #69ac82;color:#245b38;padding:9px 11px}
+#kg-app-56 button.kg-wrong{background:#fff0ec;border:2px solid #d48370;color:#8e3d2b;padding:9px 11px}
+#kg-app-56 .kg-options button:disabled{opacity:1}
+#kg-app-56 .kg-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(41px,1fr));gap:5px;margin:10px 0}
+#kg-app-56 .kg-nav button{font-size:12px;padding:8px 3px;min-height:40px}
+#kg-app-56 .kg-nav button[aria-current=true]{outline:2px solid #226b95;outline-offset:1px}
+#kg-app-56 .kg-note-result,#kg-app-56 .kg-explain{padding:12px;border-radius:9px;background:#f2f8fb;border:1px solid #d8e5ed;margin:12px 0;font-size:14px;line-height:1.75}
+#kg-app-56 .kg-note-result strong{font-size:20px;color:#193d58}
+#kg-app-56 .kg-explain p{margin:6px 0 10px}
+#kg-app-56 .kg-explain .kg-vocab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:7px;padding:6px 0;border-top:1px solid #d4e3eb;font-size:13px;overflow-wrap:anywhere}
+#kg-app-56 .kg-explain .kg-vocab b{color:#1c4967}
+#kg-app-56 .kg-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:12px 0}
+#kg-app-56 .kg-warn{color:#98432c;font-size:12px;margin:5px 0}
+@media(max-width:480px){#kg-app-56{padding:10px}#kg-app-56 .kg-options{grid-template-columns:1fr}#kg-app-56 .kg-card{padding:12px 9px}}
+
+</style></head><body><header><div class="wrap"><h1>JLPT N2 연상 암기 문제집</h1><p>623개 어휘 · 42세트 · 독해 126문제 · 5개씩 인출 학습</p></div></header><main class="wrap"><section class="pwa-panel" aria-label="앱 관리"><div class="pwa-top"><div><strong>앱 업데이트 및 학습 기록</strong><div id="pwa-version" class="pwa-small"></div><div id="pwa-status" class="pwa-small" role="status" aria-live="polite"></div></div><button type="button" id="pwa-check">업데이트 확인</button></div><details><summary>학습 기록 백업 · 복원</summary><p>학습 진도, 오답, 독해, 간격 복습 기록을 기기에 파일로 저장합니다. 다른 기기나 주소로 옮길 때 백업 파일을 복원하세요.</p><div id="pwa-count" class="pwa-small"></div><div class="pwa-actions"><button type="button" id="pwa-export">백업 파일 저장</button><button type="button" id="pwa-import">백업 파일 복원</button><input type="file" id="pwa-file" accept=".json,application/json" hidden></div><details><summary>파일 저장이 안 될 경우: 텍스트 백업</summary><textarea id="pwa-text" rows="4" placeholder="백업 내용을 복사하거나 여기에 붙여넣으세요."></textarea><div class="pwa-actions"><button type="button" id="pwa-copy">백업 텍스트 표시·복사</button><button type="button" id="pwa-paste">텍스트 복원</button></div></details><p id="pwa-backup-msg" role="status" aria-live="polite"></p></details></section><details class="kg-panel" id="lesson56-grammar" open>
+<summary>第5課・第6課 어휘 × 문법 변형 60문제</summary>
+<div id="kg-app-56"></div>
+</details>
+<details class="kg-panel" id="kanji-grammar-study-2">
 <summary>한자 100개 × 문법 160문제 · 변형 2회차</summary>
 <div id="kg-app-2"></div>
 </details>
@@ -828,7 +867,7 @@ renderJ();
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const KEYS=["jlpt_n2_507_daily_15_v2_mcq","jlpt_n2_exam_vocabulary_v1","jlpt_jpt_2027_v1","jlpt_kanji_grammar_160_v1","jlpt_kanji_grammar_160_v2"];
+const KEYS=["jlpt_n2_507_daily_15_v2_mcq","jlpt_n2_exam_vocabulary_v1","jlpt_jpt_2027_v1","jlpt_kanji_grammar_160_v1","jlpt_kanji_grammar_160_v2","jlpt_lesson56_grammar_60_v1"];
 const version=document.querySelector('meta[name="jlpt-build"]').content;
 const published=/^[a-f0-9]{16}$/.test(version)&&location.hostname.toLowerCase()==="parkwoobin1.github.io";
 const status=$("pwa-status"),button=$("pwa-check"),message=$("pwa-backup-msg");
@@ -840,7 +879,7 @@ function readBackup(){
 }
 function describe(b){
  const d=b.records[KEYS[0]],a=b.records[KEYS[1]];
- return "저장된 세트 "+Object.keys(d?.days||{}).length+"개 · 간격 복습 "+Object.keys(d?.review||{}).length+"개 · 기존 어휘 표시 "+Object.keys(a?.marks||{}).length+"개 · JPT 연습 "+Object.keys(b.records[KEYS[2]]?.stats||{}).length+"문항 · 한자×문법 1회차 "+Object.keys(b.records[KEYS[3]]?.stats||{}).length+"문항 · 2회차 "+Object.keys(b.records[KEYS[4]]?.stats||{}).length+"문항";
+ return "저장된 세트 "+Object.keys(d?.days||{}).length+"개 · 간격 복습 "+Object.keys(d?.review||{}).length+"개 · 기존 어휘 표시 "+Object.keys(a?.marks||{}).length+"개 · JPT 연습 "+Object.keys(b.records[KEYS[2]]?.stats||{}).length+"문항 · 한자×문법 1회차 "+Object.keys(b.records[KEYS[3]]?.stats||{}).length+"문항 · 2회차 "+Object.keys(b.records[KEYS[4]]?.stats||{}).length+"문항 · 5·6과 "+Object.keys(b.records[KEYS[5]]?.stats||{}).length+"문항";
 }
 function validate(b){
  if(!obj(b)||b.format!=="jlpt-n2-backup"||b.schema!==1||!obj(b.records))throw Error("올바른 JLPT 백업 파일이 아닙니다.");
@@ -849,10 +888,10 @@ function validate(b){
  if(KEYS[1] in r){const a=r[KEYS[1]];if(!obj(a)||("marks" in a&&!obj(a.marks)))throw Error("어휘 기록의 구조가 올바르지 않습니다.");}
  if(KEYS[2] in r){const j=r[KEYS[2]];if(!obj(j)||j.schema!==1||!obj(j.stats)||!Number.isInteger(j.group)||j.group<0||j.group>5||!Number.isInteger(j.batch)||j.batch<0||j.batch>2)throw Error("JPT 학습 기록 구조가 올바르지 않습니다.");}
  for(const key of KEYS.slice(3))if(key in r){
- const k=r[key], num=x=>Number.isInteger(x)&&x>=1&&x<=160;
- if(!obj(k)||k.schema!==1||!(/^[1-8]$|^wrong$/).test(k.selected)||!obj(k.sessions)||!obj(k.stats))throw Error("한자·문법 학습 기록의 구조가 올바르지 않습니다.");
+ const k=r[key], max=key===KEYS[5]?60:160, sets=max/20, validSet=x=>x==="wrong"||(/^[1-8]$/).test(x)&&Number(x)<=sets, num=x=>Number.isInteger(x)&&x>=1&&x<=max;
+ if(!obj(k)||k.schema!==1||!validSet(k.selected)||!obj(k.sessions)||!obj(k.stats))throw Error("한자·문법 학습 기록의 구조가 올바르지 않습니다.");
  for(const [id,t] of Object.entries(k.stats)){if(!num(Number(id))||!obj(t)||!Number.isInteger(t.attempts)||t.attempts<1||!Number.isInteger(t.correct)||t.correct<0||t.correct>t.attempts||typeof t.wrong!=="boolean")throw Error("한자·문법 채점 기록이 올바르지 않습니다.");}
- for(const [id,t] of Object.entries(k.sessions)){if(!(/^[1-8]$|^wrong$/).test(id)||!obj(t)||!Array.isArray(t.ids)||t.ids.some(x=>!num(x))||new Set(t.ids).size!==t.ids.length||!obj(t.answers)||!Number.isInteger(t.pos)||t.pos<0||t.pos>=Math.max(1,t.ids.length)||typeof t.graded!=="boolean"||Object.entries(t.answers).some(([i,a])=>!t.ids.includes(Number(i))||!Number.isInteger(a)||a<0||a>3))throw Error("한자·문법 시험 기록이 올바르지 않습니다.");}
+ for(const [id,t] of Object.entries(k.sessions)){if(!validSet(id)||!obj(t)||!Array.isArray(t.ids)||t.ids.some(x=>!num(x))||new Set(t.ids).size!==t.ids.length||!obj(t.answers)||!Number.isInteger(t.pos)||t.pos<0||t.pos>=Math.max(1,t.ids.length)||typeof t.graded!=="boolean"||Object.entries(t.answers).some(([i,a])=>!t.ids.includes(Number(i))||!Number.isInteger(a)||a<0||a>3))throw Error("한자·문법 시험 기록이 올바르지 않습니다.");}
  }
  return b;
 }
@@ -1059,6 +1098,85 @@ app.addEventListener("click",e=>{
  save();render();
 });
 if(location.hash==="#kanji-grammar-study-2")panel.open=true;
+render();
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+const bank=[{"id":1,"q":"太陽が沈んだのに、地面がまだ熱い。昼間の熱が残っている□。","o":["んだろう","つもりだった","際だ","だけのことはある"],"a":0,"ko":"해가 졌는데 지면이 아직 뜨겁다. 낮의 열기가 남아 있겠지.","exp":"보통형＋んだろう: 상황을 근거로 원인·사정을 추측.","v":[["太陽","たいよう","태양"],["地面","じめん","지면, 땅"]]},{"id":2,"q":"港に近づく□、海を渡る風が強くなってきた。","o":["にとって","を背にして","に代わって","につれて"],"a":3,"ko":"항구에 가까워짐에 따라 바다를 건너오는 바람이 강해졌다.","exp":"동사 사전형＋につれて: 변화에 따라 다른 변화가 점진적으로 일어남.","v":[["港","みなと","항구"]]},{"id":3,"q":"風力発電について調べている□、専門家から新しい資料が届いた。","o":["ところを","おそれがある","次第で","ところに"],"a":3,"ko":"풍력 발전을 조사하던 참에 전문가에게서 새로운 자료가 도착했다.","exp":"동사 た형·ている형＋ところに 또는 의지형＋としたところに: 막 시작하거나 진행하는 상황에 다른 일이 발생함.","v":[["専門家","せんもんか","전문가"],["発電","はつでん","발전"],["風力","ふうりょく","풍력"]]},{"id":4,"q":"浜で人が溺れているのを見て、救急車を呼ぼうとした□、近くの医者が来てくれた。","o":["につれて","ところに","ところを","とおりに"],"a":1,"ko":"해변에서 사람이 물에 빠진 것을 보고 구급차를 부르려던 참에 근처 의사가 와 주었다.","exp":"동사 た형·ている형＋ところに 또는 의지형＋としたところに: 막 시작하거나 진행하는 상황에 다른 일이 발생함.","v":[["溺れる","おぼれる","물에 빠지다"],["救急車","きゅうきゅうしゃ","구급차"],["呼ぶ","よぶ","부르다"],["医者","いしゃ","의사"],["浜","はま","해변"]]},{"id":5,"q":"すみません、レポートに載せた気象情報が古い□。確認していただけますか。","o":["ようんですが","ようでなんですが","ようなんですが","ようなですが"],"a":2,"ko":"죄송합니다. 보고서에 실은 기상 정보가 오래된 것 같은데요. 확인해 주시겠습니까?","exp":"보통형＋ようなんですが: 정황으로 판단한 내용을 완곡하게 설명하거나 문의.","v":[["レポート","レポート","보고서"],["載せる","のせる","싣다, 게재하다"],["情報","じょうほう","정보"],["気象","きしょう","기상"]]},{"id":6,"q":"子どもの頃、中部地方にあるふるさとでは、梅雨が明けると浜でよく凧を上げた□。","o":["ものだ","おそれがある","次第だ","ところだ"],"a":0,"ko":"어린 시절, 주부 지방에 있는 고향에서는 장마가 끝나면 해변에서 자주 연을 날리곤 했다.","exp":"동사 た형＋ものだ: 과거의 반복적 경험이나 습관을 회상.","v":[["ふるさと","ふるさと","고향"],["中部地方","ちゅうぶちほう","주부 지방"],["梅雨","つゆ","장마"],["浜","はま","해변"],["凧","たこ","연"]]},{"id":7,"q":"倉庫に置いた容器のふたを開けた□にして、別の仕事を始めてしまった。","o":["の際","まま","につれて","だらけ"],"a":1,"ko":"창고에 둔 용기의 뚜껑을 열어 둔 채 다른 일을 시작해 버렸다.","exp":"동사 た형＋まま: 어떤 행동 후 상태가 그대로 유지됨.","v":[["倉庫","そうこ","창고"],["ふた","ふた","뚜껑"],["別","べつ","별도, 다른"]]},{"id":8,"q":"梅雨で蒸し暑い日が続き、この湿ったプリントは今日中に乾き□。","o":["たばかりだ","がちだ","つもりだ","そうにない"],"a":3,"ko":"장마철의 무더운 날이 계속되어 이 축축한 인쇄물은 오늘 안에 마를 것 같지 않다.","exp":"동사 ます형 어간＋そうにない: ~할 가능성이 없어 보인다.","v":[["プリント","プリント","인쇄물"],["蒸し暑い","むしあつい","무덥다"],["梅雨","つゆ","장마"],["湿る","しめる","축축해지다"]]},{"id":9,"q":"医者が患者を診る□は、身体の状態を細かく記録している。","o":["まま","だらけ","ふう","際"],"a":3,"ko":"의사가 환자를 진찰할 때는 신체 상태를 세세하게 기록하고 있다.","exp":"명사＋の際 또는 동사 사전형·た형＋際: ~할 때, 경우.","v":[["診る","みる","진찰하다"],["記録","きろく","기록"],["身体","しんたい","신체"],["状態","じょうたい","상태"],["患者","かんじゃ","환자"],["医者","いしゃ","의사"]]},{"id":10,"q":"救助訓練の準備をしている□、新聞社の記者に写真を撮られた。","o":["ところに","ところを","だらけ","次第"],"a":1,"ko":"구조 훈련 준비를 하는 모습을 신문사 기자에게 사진 찍혔다.","exp":"동사 ている형＋ところを: 진행 중인 행동·모습을 다른 사람이 보거나 포착함.","v":[["訓練","くんれん","훈련"],["準備","じゅんび","준비"]]},{"id":11,"q":"港の周辺を歩いたら、靴が泥□になった。","o":["のまま","の際","とおり","だらけ"],"a":3,"ko":"항구 주변을 걸었더니 신발이 진흙투성이가 되었다.","exp":"명사＋だらけ: 부정적인 것이 많이 붙어 있거나 가득한 상태(~투성이).","v":[["周辺","しゅうへん","주변"],["港","みなと","항구"]]},{"id":12,"q":"さきほど入力した停電の記録が見当たりません。別の場所に保存して□。","o":["しまったようなんですが","あるわけです","おくことにします","みるところです"],"a":0,"ko":"아까 입력한 정전 기록을 찾을 수 없습니다. 다른 곳에 저장해 버린 것 같은데요.","exp":"동사 て형＋しまったようなんですが: 의도치 않은 완료를 추측하여 완곡하게 전달.","v":[["先ほど","さきほど","아까"],["記録","きろく","기록"],["停電","ていでん","정전"],["入力","にゅうりょく","입력"],["別","べつ","별도, 다른"]]},{"id":13,"q":"梅雨の大雨□、村の道路の一部が通行できなくなった。","o":["にとって","にかかわらず","に向けて","により"],"a":3,"ko":"장마의 폭우로 인해 마을 도로 일부를 통행할 수 없게 되었다.","exp":"명사＋により: ~로 인해, 원인·수단.","v":[["道路","どうろ","도로"],["梅雨","つゆ","장마"],["村","むら","마을"]]},{"id":14,"q":"年末の高速道路で人身事故が起こった□、父の帰省の予定が変更された。","o":["そうにない","ものの","とかで","ところを"],"a":2,"ko":"연말 고속도로에서 인명 사고가 일어났다고 해서 아버지의 귀성 일정이 변경되었다.","exp":"보통형＋とかで: 전해 들은 내용을 이유로 제시(~라고 해서).","v":[["人身事故","じんしんじこ","인명 사고"],["高速道路","こうそくどうろ","고속도로"],["起こる","おこる","일어나다"],["変更","へんこう","변경"],["帰省","きせい","귀성"],["年末","ねんまつ","연말"]]},{"id":15,"q":"部品が倉庫にないので、発電設備は今日中に元の状態に戻り□。","o":["そうにない","はじめた","ところだった","つもりだ"],"a":0,"ko":"창고에 부품이 없어서 발전 설비가 오늘 안에 원래 상태로 돌아올 것 같지 않다.","exp":"동사 ます형 어간＋そうにない: ~할 가능성이 없어 보인다.","v":[["戻る","もどる","되돌아가다"],["倉庫","そうこ","창고"],["設備","せつび","설비"],["発電","はつでん","발전"],["状態","じょうたい","상태"],["元","もと","원래, 원상태"]]},{"id":16,"q":"強い風で凧が木に引っかかった。このままだと枝が折れる□。","o":["つもりだ","おそれがある","ものではない","ことにする"],"a":1,"ko":"강한 바람으로 연이 나무에 걸렸다. 이대로라면 가지가 부러질 우려가 있다.","exp":"동사 사전형＋おそれがある: 좋지 않은 일이 일어날 우려.","v":[["凧","たこ","연"]]},{"id":17,"q":"停電□、施設の設備が一時的に使えなくなった。","o":["にかかわらず","にとって","に沿って","により"],"a":3,"ko":"정전으로 인해 시설의 설비를 일시적으로 사용할 수 없게 되었다.","exp":"명사＋により: ~로 인해, 원인·수단.","v":[["設備","せつび","설비"],["停電","ていでん","정전"],["施設","しせつ","시설"]]},{"id":18,"q":"訓練で受けた指示□、広い場所にテントを張った。","o":["に代わって","によらず","どおりに","のままに"],"a":2,"ko":"훈련에서 받은 지시대로 넓은 장소에 텐트를 쳤다.","exp":"명사＋どおりに / 명사＋のとおりに / 동사 보통형＋とおりに: ~대로.","v":[["テント","テント","텐트"],["張る","はる","치다, 펼치다"],["訓練","くんれん","훈련"],["指示","しじ","지시"]]},{"id":19,"q":"災害の後、倉庫の床がほこり□になっていた。","o":["だらけ","どおり","の際","のまま"],"a":0,"ko":"재해 후 창고 바닥이 먼지투성이가 되어 있었다.","exp":"명사＋だらけ: 부정적인 것이 많이 붙어 있거나 가득한 상태(~투성이).","v":[["ほこり","ほこり","먼지"],["災害","さいがい","재해"],["倉庫","そうこ","창고"]]},{"id":20,"q":"祖父は若い頃、故郷の平野を毎朝自転車で走った□。","o":["おそれがある","ものだ","ところに","際だ"],"a":1,"ko":"할아버지는 젊을 때 고향 평야를 매일 아침 자전거로 달리곤 하셨다.","exp":"동사 た형＋ものだ: 과거의 반복적 경험이나 습관을 회상.","v":[["平野","へいや","평야"]]},{"id":21,"q":"祖母が体調を崩した□、兄は急に休暇を取って帰省することになった。","o":["ところを","そうにない","とかで","どおりに"],"a":2,"ko":"할머니가 몸 상태가 나빠졌다고 해서 형은 갑자기 휴가를 내고 고향에 가게 되었다.","exp":"보통형＋とかで: 전해 들은 내용을 이유로 제시(~라고 해서).","v":[["休暇","きゅうか","휴가"],["帰省","きせい","귀성"],["体調","たいちょう","몸 상태"]]},{"id":22,"q":"今朝は地面も屋根の瓦も濡れている。夜中に雨が降った□。","o":["だけだった","んだろう","ことにした","そうにない"],"a":1,"ko":"오늘 아침 땅과 지붕의 기와도 젖어 있다. 한밤중에 비가 왔겠지.","exp":"보통형＋んだろう: 상황을 근거로 원인·사정을 추측.","v":[["地面","じめん","지면, 땅"],["瓦","かわら","기와"]]},{"id":23,"q":"申し訳ありません。患者の情報を別のレポートに入力して□。","o":["おくつもりです","みてもいいですか","あるところです","しまったようなんですが"],"a":3,"ko":"죄송합니다. 환자 정보를 다른 보고서에 입력해 버린 것 같은데요.","exp":"동사 て형＋しまったようなんですが: 의도치 않은 완료를 추측하여 완곡하게 전달.","v":[["レポート","レポート","보고서"],["入力","にゅうりょく","입력"],["情報","じょうほう","정보"],["患者","かんじゃ","환자"],["別","べつ","별도, 다른"]]},{"id":24,"q":"施設を利用する□は、持ち込む器具について事前に係員へ相談してください。","o":["だらけ","にとって","のまま","際"],"a":3,"ko":"시설을 이용할 때는 반입할 기구에 대해 사전에 담당자에게 상담해 주세요.","exp":"명사＋の際 또는 동사 사전형·た형＋際: ~할 때, 경우.","v":[["施設","しせつ","시설"],["器具","きぐ","기구"]]},{"id":25,"q":"設備の故障□、工場の生産が一時的に停止した。","o":["をもとに","に沿って","により","に備えて"],"a":2,"ko":"설비 고장으로 인해 공장 생산이 일시적으로 정지했다.","exp":"명사＋により: ~로 인해, 원인·수단.","v":[["設備","せつび","설비"],["生産","せいさん","생산"]]},{"id":26,"q":"先生がプリントに示した□、小論文の構成を考えてから書いた。","o":["だらけに","とおりに","どおりに","により"],"a":1,"ko":"선생님이 인쇄물에 제시한 대로 소논문의 구성을 생각한 후 썼다.","exp":"명사＋どおりに / 명사＋のとおりに / 동사 보통형＋とおりに: ~대로.","v":[["プリント","プリント","인쇄물"],["小論文","しょうろんぶん","소논문"],["示す","しめす","보여 주다, 나타내다"]]},{"id":27,"q":"都市の人口が増える□、水道水の需要も増えてきた。","o":["につれて","に代わって","に沿って","を中心に"],"a":0,"ko":"도시 인구가 증가함에 따라 수돗물 수요도 늘어났다.","exp":"동사 사전형＋につれて: 변화에 따라 다른 변화가 점진적으로 일어남.","v":[["水道水","すいどうすい","수돗물"],["都市","とし","도시"],["人口","じんこう","인구"]]},{"id":28,"q":"足首をひねった彼は、椅子に座った□しばらく動けなかった。","o":["につれて","ところに","まま","により"],"a":2,"ko":"발목을 삔 그는 의자에 앉은 채 한동안 움직일 수 없었다.","exp":"동사 た형＋まま: 어떤 행동 후 상태가 그대로 유지됨.","v":[["ひねる","ひねる","삐다, 비틀다"],["足首","あしくび","발목"]]},{"id":29,"q":"公園のベンチで休んでいる□、同僚に偶然見られた。","o":["により","につれて","ところを","ところに"],"a":2,"ko":"공원 벤치에서 쉬고 있는 모습을 동료에게 우연히 들켰다.","exp":"동사 ている형＋ところを: 진행 중인 행동·모습을 다른 사람이 보거나 포착함.","v":[["ベンチ","ベンチ","벤치"]]},{"id":30,"q":"風力発電が普及する□、この地方の産業も発展してきた。","o":["を通して","につれて","のせいか","に代わって"],"a":1,"ko":"풍력 발전이 보급됨에 따라 이 지방의 산업도 발전해 왔다.","exp":"동사 사전형＋につれて: 변화에 따라 다른 변화가 점진적으로 일어남.","v":[["発電","はつでん","발전"],["産業","さんぎょう","산업"],["風力","ふうりょく","풍력"],["地方","ちほう","지방"],["普及","ふきゅう","보급"],["発展","はってん","발전"]]},{"id":31,"q":"すみません。事故で手首を痛めた□。診ていただけますか。","o":["ようんですが","ようなですが","ようでなんですが","ようなんですが"],"a":3,"ko":"죄송합니다. 사고로 손목을 다친 것 같은데요. 진찰해 주실 수 있을까요?","exp":"보통형＋ようなんですが: 정황으로 판단한 내용을 완곡하게 설명하거나 문의.","v":[["痛める","いためる","다치다"],["診る","みる","진찰하다"],["手首","てくび","손목"],["事故","じこ","사고"]]},{"id":32,"q":"災害□は、施設の責任者が利用者の安全を確認することになっている。","o":["に沿って","だらけ","の際","のついで"],"a":2,"ko":"재해 시 시설 책임자가 이용자의 안전을 확인하도록 되어 있다.","exp":"명사＋の際 또는 동사 사전형·た형＋際: ~할 때, 경우.","v":[["災害","さいがい","재해"],["施設","しせつ","시설"]]},{"id":33,"q":"台風が接近している□、明日の行事は中止になったそうだ。","o":["とかで","だらけで","ところを","つもりで"],"a":0,"ko":"태풍이 접근하고 있다고 해서 내일 행사는 취소되었다고 한다.","exp":"보통형＋とかで: 전해 들은 내용을 이유로 제시(~라고 해서).","v":[["接近","せっきん","접근"]]},{"id":34,"q":"県庁へ気象の記録を送り始めた□、担当者から確認の電話があった。","o":["ところを","ところに","にとって","の際"],"a":1,"ko":"현청으로 기상 기록을 보내기 시작하던 참에 담당자에게서 확인 전화가 왔다.","exp":"동사 た형·ている형＋ところに 또는 의지형＋としたところに: 막 시작하거나 진행하는 상황에 다른 일이 발생함.","v":[["送る","おくる","보내다"],["記録","きろく","기록"],["県庁","けんちょう","현청"],["気象","きしょう","기상"]]},{"id":35,"q":"災害の後、コンクリートの塀がひび□になっていた。","o":["の際","どおり","のついで","だらけ"],"a":3,"ko":"재해 후 콘크리트 담장이 금투성이가 되어 있었다.","exp":"명사＋だらけ: 부정적인 것이 많이 붙어 있거나 가득한 상태(~투성이).","v":[["コンクリート","コンクリート","콘크리트"],["災害","さいがい","재해"],["塀","へい","담장"]]},{"id":36,"q":"地図に示されている□に進んだら、村の目印となる大きな石が見えた。","o":["だらけ","どおり","とおり","際"],"a":2,"ko":"지도에 표시된 대로 가니 마을의 표지가 되는 큰 돌이 보였다.","exp":"명사＋どおりに / 명사＋のとおりに / 동사 보통형＋とおりに: ~대로.","v":[["示す","しめす","보여 주다, 나타내다"],["目印","めじるし","표지, 표시"],["村","むら","마을"],["石","いし","돌"]]},{"id":37,"q":"長い間乾燥した状態が続き、庭の植物が枯れる□。","o":["というわけではない","に限る","ことにしている","おそれがある"],"a":3,"ko":"오랫동안 건조한 상태가 계속되어 정원의 식물이 시들 우려가 있다.","exp":"동사 사전형＋おそれがある: 좋지 않은 일이 일어날 우려.","v":[["乾燥","かんそう","건조"],["状態","じょうたい","상태"],["庭","にわ","정원"]]},{"id":38,"q":"昔は停電が起こると、近所の人々がろうそくを分け合った□。","o":["ところに","つもりだ","そうにない","ものだ"],"a":3,"ko":"옛날에는 정전이 일어나면 이웃 사람들이 촛불을 나누곤 했다.","exp":"동사 た형＋ものだ: 과거의 반복적 경험이나 습관을 회상.","v":[["起こる","おこる","일어나다"],["人々","ひとびと","사람들"],["停電","ていでん","정전"]]},{"id":39,"q":"道路がふさがれていて、予定の時刻までには県庁に到着でき□。どうすればよろしいでしょうか。","o":["たまらない","ようにした","がちだ","そうにないんですが"],"a":3,"ko":"도로가 막혀 있어 예정 시각까지 현청에 도착할 수 없을 것 같은데요. 어떻게 하면 좋을까요?","exp":"동사 ます형 어간＋そうにないんですが: 가능성이 낮다는 사정을 완곡하게 알리고 문의함.","v":[["道路","どうろ","도로"],["県庁","けんちょう","현청"]]},{"id":40,"q":"大雪が数日続くと、屋根の瓦が雪の重さで壊れる□。","o":["ことだし","ところだった","ことにする","おそれがある"],"a":3,"ko":"폭설이 며칠 계속되면 지붕 기와가 눈의 무게로 파손될 우려가 있다.","exp":"동사 사전형＋おそれがある: 좋지 않은 일이 일어날 우려.","v":[["数日","すうじつ","며칠"],["雪","ゆき","눈"],["瓦","かわら","기와"]]},{"id":41,"q":"店には特産物がたくさん並んでいる。この地方の産業は発展してきた□。","o":["そうにない","んだろう","ものだ","ところだ"],"a":1,"ko":"상점에는 특산물이 많이 진열되어 있다. 이 지방 산업이 발전해 왔겠지.","exp":"보통형＋んだろう: 상황을 근거로 원인·사정을 추측.","v":[["特産物","とくさんぶつ","특산물"],["産業","さんぎょう","산업"],["地方","ちほう","지방"],["発展","はってん","발전"]]},{"id":42,"q":"ただ今、送信したイラストを確認しました。間違った地名を載せて□。","o":["いくつもりです","みるのはどうですか","しまったようなんですが","おくことにした"],"a":2,"ko":"지금 막 전송한 일러스트를 확인했습니다. 잘못된 지명을 실어 버린 것 같은데요.","exp":"동사 て형＋しまったようなんですが: 의도치 않은 완료를 추측하여 완곡하게 전달.","v":[["イラスト","イラスト","일러스트"],["載せる","のせる","싣다, 게재하다"],["ただ今","ただいま","지금 막"],["地名","ちめい","지명"]]},{"id":43,"q":"強い風が吹く日は、海岸に置いたテントが飛ばされる□。","o":["わけではない","ことにする","おそれがある","に限る"],"a":2,"ko":"강한 바람이 부는 날에는 해안에 놓인 텐트가 날아갈 우려가 있다.","exp":"동사 사전형＋おそれがある: 좋지 않은 일이 일어날 우려.","v":[["飛ばす","とばす","날리다"],["テント","テント","텐트"],["吹く","ふく","불다"]]},{"id":44,"q":"港の周辺で停電が発生した□、今日の展示会は延期されたらしい。","o":["ものの","とかで","ままで","ところを"],"a":1,"ko":"항구 주변에서 정전이 발생했다고 해서 오늘 전시회는 연기된 듯하다.","exp":"보통형＋とかで: 전해 들은 내용을 이유로 제시(~라고 해서).","v":[["発生","はっせい","발생"],["停電","ていでん","정전"],["周辺","しゅうへん","주변"],["港","みなと","항구"]]},{"id":45,"q":"すみません。このレポートに書かれている人口の割合が正しくない□。再確認をお願いできますか。","o":["ようなですが","ようんですが","ようなんですが","ようでなんですが"],"a":2,"ko":"죄송합니다. 이 보고서에 적힌 인구 비율이 정확하지 않은 것 같은데요. 다시 확인해 주실 수 있을까요?","exp":"보통형＋ようなんですが: 정황으로 판단한 내용을 완곡하게 설명하거나 문의.","v":[["レポート","レポート","보고서"],["割合","わりあい","비율"],["人口","じんこう","인구"]]},{"id":46,"q":"企業の新しい設備の導入□、生産の効率が向上した。","o":["により","に備えて","に代わって","にかかわらず"],"a":0,"ko":"기업의 새 설비 도입에 의해 생산 효율이 향상되었다.","exp":"명사＋により: ~로 인해, 원인·수단.","v":[["設備","せつび","설비"],["効率","こうりつ","효율"],["企業","きぎょう","기업"],["生産","せいさん","생산"]]},{"id":47,"q":"昨日、発電に関する記録を送ったのですが、誤って古い状態の資料を送って□。","o":["みることにします","しまったようなんですが","あるつもりです","おくところです"],"a":1,"ko":"어제 발전에 관한 기록을 보냈는데 잘못해서 이전 상태의 자료를 보내 버린 것 같은데요.","exp":"동사 て형＋しまったようなんですが: 의도치 않은 완료를 추측하여 완곡하게 전달.","v":[["送る","おくる","보내다"],["記録","きろく","기록"],["発電","はつでん","발전"],["状態","じょうたい","상태"]]},{"id":48,"q":"訓練に参加する□は、責任者から当日の役割を聞いてください。","o":["際","ふう","だらけ","まま"],"a":0,"ko":"훈련에 참가할 때는 책임자에게 당일 역할을 들어 주세요.","exp":"명사＋の際 또는 동사 사전형·た형＋際: ~할 때, 경우.","v":[["訓練","くんれん","훈련"],["役割","やくわり","역할"]]},{"id":49,"q":"天候が悪化して港が閉鎖された。今日は予定していた島を訪れられ□。","o":["そうにない","たまらない","はじめる","ことにする"],"a":0,"ko":"날씨가 악화하여 항구가 폐쇄되었다. 오늘은 예정했던 섬을 방문할 수 없을 것 같다.","exp":"동사 ます형 어간＋そうにない: ~할 가능성이 없어 보인다.","v":[["訪れる","おとずれる","방문하다"],["天候","てんこう","날씨"],["島","しま","섬"],["港","みなと","항구"]]},{"id":50,"q":"職人が瓦を屋根に載せている□、見学に来た人々に撮影された。","o":["ところを","につれて","の際","ところに"],"a":0,"ko":"장인이 기와를 지붕에 올리고 있는 모습을 견학하러 온 사람들이 촬영했다.","exp":"동사 ている형＋ところを: 진행 중인 행동·모습을 다른 사람이 보거나 포착함.","v":[["載せる","のせる","싣다, 게재하다"],["人々","ひとびと","사람들"],["職人","しょくにん","장인"],["瓦","かわら","기와"]]},{"id":51,"q":"慌てて部屋を出たため、乾燥させる途中の服を濡れた□倉庫に置いてきてしまった。","o":["の際","だらけ","まま","につれて"],"a":2,"ko":"당황해 방을 나왔기 때문에 말리는 중인 옷을 젖은 채 창고에 두고 와 버렸다.","exp":"동사 た형＋まま: 어떤 행동 후 상태가 그대로 유지됨.","v":[["慌てる","あわてる","당황하다"],["乾燥","かんそう","건조"],["倉庫","そうこ","창고"]]},{"id":52,"q":"先生がプリントに示した□に、梅雨の期間の平均気温を記録した。","o":["とおり","だらけ","どおり","際"],"a":0,"ko":"선생님이 인쇄물에 제시한 대로 장마 기간의 평균 기온을 기록했다.","exp":"명사＋どおりに / 명사＋のとおりに / 동사 보통형＋とおりに: ~대로.","v":[["プリント","プリント","인쇄물"],["示す","しめす","보여 주다, 나타내다"],["記録","きろく","기록"],["梅雨","つゆ","장마"],["平均","へいきん","평균"]]},{"id":53,"q":"すみません。資料に記載された平野の地名が間違っている□。一緒に確かめてもらえますか。","o":["ようでなんですが","ようなんですが","ようんですが","ようなですが"],"a":1,"ko":"죄송합니다. 자료에 기재된 평야의 지명이 틀린 것 같은데요. 함께 확인해 주실 수 있을까요?","exp":"보통형＋ようなんですが: 정황으로 판단한 내용을 완곡하게 설명하거나 문의.","v":[["平野","へいや","평야"],["地名","ちめい","지명"]]},{"id":54,"q":"蒸し暑い日に窓を閉めた□では、快適な生活はできない。","o":["だらけ","まま","の際","どおり"],"a":1,"ko":"무더운 날 창문을 닫은 채로는 쾌적한 생활을 할 수 없다.","exp":"동사 た형＋まま: 어떤 행동 후 상태가 그대로 유지됨.","v":[["蒸し暑い","むしあつい","무덥다"],["快適な","かいてきな","쾌적한"]]},{"id":55,"q":"美しい風景をイラストに描こうとした□、急に強い風が吹き始めた。","o":["次第","ところを","ところに","につれて"],"a":2,"ko":"아름다운 풍경을 일러스트로 그리려던 참에 갑자기 강한 바람이 불기 시작했다.","exp":"동사 た형·ている형＋ところに 또는 의지형＋としたところに: 막 시작하거나 진행하는 상황에 다른 일이 발생함.","v":[["イラスト","イラスト","일러스트"],["美しい","うつくしい","아름답다"],["風景","ふうけい","풍경"],["吹く","ふく","불다"]]},{"id":56,"q":"休暇中に和菓子を食べた後、ベンチで昼寝している□、仲間に写真を撮られた。","o":["ところに","ところを","により","につれて"],"a":1,"ko":"휴가 중에 화과자를 먹은 후 벤치에서 낮잠 자는 모습을 동료가 사진 찍었다.","exp":"동사 ている형＋ところを: 진행 중인 행동·모습을 다른 사람이 보거나 포착함.","v":[["ベンチ","ベンチ","벤치"],["和菓子","わがし","화과자"],["休暇","きゅうか","휴가"],["仲間","なかま","동료"]]},{"id":57,"q":"南北に長い日本列島を北へ進む□、風景や気候が少しずつ変わっていく。","o":["に代わって","に沿って","につれて","にとって"],"a":2,"ko":"남북으로 긴 일본 열도를 북쪽으로 이동함에 따라 풍경과 기후가 조금씩 변해 간다.","exp":"동사 사전형＋につれて: 변화에 따라 다른 변화가 점진적으로 일어남.","v":[["変わる","かわる","바뀌다"],["風景","ふうけい","풍경"],["気候","きこう","기후"],["南北","なんぼく","남북"]]},{"id":58,"q":"庭で作業していたら、手首の辺りが小さな傷□になってしまった。","o":["だらけ","の際","どおり","のまま"],"a":0,"ko":"정원에서 작업했더니 손목 주변이 작은 상처투성이가 되어 버렸다.","exp":"명사＋だらけ: 부정적인 것이 많이 붙어 있거나 가득한 상태(~투성이).","v":[["手首","てくび","손목"],["辺り","あたり","근처"],["傷","きず","상처"],["庭","にわ","정원"]]},{"id":59,"q":"あれ、倉庫にあった畳がない。誰かが別の部屋へ運んだ□。","o":["んだろう","ばかりだ","ようにする","ことにした"],"a":0,"ko":"어라, 창고에 있던 다다미가 없어. 누군가 다른 방으로 옮겼겠지.","exp":"보통형＋んだろう: 상황을 근거로 원인·사정을 추측.","v":[["倉庫","そうこ","창고"],["別","べつ","별도, 다른"],["畳","たたみ","다다미"]]},{"id":60,"q":"子どもの頃は、ふるさとの庭で太陽が沈むまで虫を捕まえた□。","o":["ものだ","はずがない","際だ","ことにする"],"a":0,"ko":"어린 시절에는 고향 정원에서 해가 질 때까지 벌레를 잡곤 했다.","exp":"동사 た형＋ものだ: 과거의 반복적 경험이나 습관을 회상.","v":[["ふるさと","ふるさと","고향"],["太陽","たいよう","태양"],["庭","にわ","정원"]]}];
+const KEY="jlpt_lesson56_grammar_60_v1",app=document.getElementById("kg-app-56"),panel=document.getElementById("lesson56-grammar"),lookup=Object.fromEntries(bank.map(q=>[q.id,q]));
+const esc=x=>String(x).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const fresh=ids=>({ids,answers:{},pos:0,graded:false});
+const range=n=>Array.from({length:20},(_,i)=>(n-1)*20+i+1);
+let state={schema:1,selected:"1",sessions:{},stats:{}},warning="";
+function valid(s){
+ return s&&s.schema===1&&/^[1-3]$|^wrong$/.test(s.selected)&&s.sessions&&s.stats;
+}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(valid(saved))state=saved;}catch(e){warning="학습 기록을 읽지 못했습니다.";}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){warning="이 기기에서 학습 기록을 저장하지 못했습니다. 페이지를 닫기 전에 확인해 주세요.";}}
+function wrongIds(){return bank.filter(q=>state.stats[q.id]?.wrong===true).map(q=>q.id);}
+function session(){
+ const k=state.selected;
+ if(!state.sessions[k])state.sessions[k]=fresh(k==="wrong"?wrongIds():range(Number(k)));
+ return state.sessions[k];
+}
+function count(s){return s.ids.filter(id=>Number.isInteger(s.answers[id])).length;}
+function score(s){return s.ids.filter(id=>s.answers[id]===lookup[id].a).length;}
+function prompt(q,selected,graded){
+ let value=graded?q.o[q.a]:(Number.isInteger(selected)?q.o[selected]:"　　");
+ return esc(q.q).replace("□",'<span class="kg-blank">'+esc(value)+'</span>');
+}
+function render(){
+ const s=session(),wrong=wrongIds(),done=Object.keys(state.stats).length,completed=bank.filter(q=>state.stats[q.id]&&!state.stats[q.id].wrong).length;
+ s.pos=Math.max(0,Math.min(s.ids.length-1,s.pos));
+ let html='<p class="kg-note">제5·6과의 재해·사고·기후·지역·자연 어휘를 기존 문법 표현에 적용한 변형 시험입니다. 20문제씩 3세트이며 채점 전에는 정답이 공개되지 않습니다.</p>'+
+ '<div class="kg-metrics"><div class="kg-metric"><b>'+done+'/60</b>채점 완료</div><div class="kg-metric"><b>'+completed+'</b>최근 정답</div><div class="kg-metric"><b>'+wrong.length+'</b>복습할 오답</div></div>'+
+ '<div class="kg-row"><label for="kg-set-56">시험 세트</label><select id="kg-set-56">'+Array.from({length:3},(_,i)=>'<option value="'+(i+1)+'" '+(state.selected===String(i+1)?'selected':'')+'>'+(i+1)+'세트 ('+(i*20+1)+'~'+((i+1)*20)+'번)</option>').join("")+'<option value="wrong" '+(state.selected==="wrong"?'selected':'')+'>오답 집중 복습</option></select><button type="button" data-kg="retry">새로 풀기</button><button type="button" class="kg-primary" data-kg="wrong" '+(!wrong.length?'disabled':'')+'>오답만 풀기 '+wrong.length+'개</button></div>';
+ if(warning)html+='<p class="kg-warn" role="status">'+esc(warning)+'</p>';
+ if(!s.ids.length){app.innerHTML=html+'<p class="kg-note-result">복습할 오답이 없습니다. 먼저 일반 세트에서 시험을 보세요.</p>';return;}
+ if(s.graded)html+='<div class="kg-note-result" role="status"><strong>'+Math.round(score(s)/s.ids.length*100)+'점</strong> · '+score(s)+' / '+s.ids.length+' 정답 · '+(s.ids.length-score(s))+'개 오답<br>문제 번호를 선택해서 정답과 해설을 확인하세요.</div>';
+ else html+='<div class="kg-counter" role="status">선택 '+count(s)+' / '+s.ids.length+'문제 · 채점 전 정답 비공개</div>';
+ html+='<div class="kg-nav" aria-label="문제 선택">'+s.ids.map((id,i)=>{
+ const answered=Number.isInteger(s.answers[id]),cls=s.graded?(s.answers[id]===lookup[id].a?'kg-correct':'kg-wrong'):(answered?'kg-selected':'');
+ return '<button type="button" data-kg="go" data-i="'+i+'" class="'+cls+'" aria-current="'+(i===s.pos)+'" aria-label="'+id+'번'+(answered?(s.graded?(s.answers[id]===lookup[id].a?' 정답':' 오답'):' 선택 완료'):'')+'">'+id+'</button>';
+ }).join("")+'</div>';
+ const q=lookup[s.ids[s.pos]],pick=s.answers[q.id];
+ html+='<div class="kg-card"><div class="kg-counter">'+(s.pos+1)+' / '+s.ids.length+' · '+q.id+'번</div><p class="kg-question" lang="ja">'+prompt(q,pick,s.graded)+'</p><div class="kg-options" role="group" aria-label="답안">'+q.o.map((op,i)=>{
+ const cls=s.graded?(i===q.a?'kg-correct':(i===pick?'kg-wrong':'')):(i===pick?'kg-selected':'');
+ return '<button type="button" data-kg="pick" data-i="'+i+'" class="'+cls+'" aria-pressed="'+(i===pick)+'" '+(s.graded?'disabled':'')+'><span>'+(i+1)+'.</span><b lang="ja">'+esc(op)+'</b></button>';
+ }).join("")+'</div>';
+ if(s.graded)html+='<div class="kg-explain"><b>'+ (pick===q.a?'정답입니다.':'오답입니다.')+'</b><p>정답: '+(q.a+1)+'번 <b lang="ja">'+esc(q.o[q.a])+'</b></p><b>접속·문법</b><p>'+esc(q.exp)+'</p><b>문장 해석</b><p>'+esc(q.ko)+'</p><b>목표 한자 어휘 · 요미카타 · 뜻</b>'+q.v.map(v=>'<div class="kg-vocab"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+esc(v[1])+'</span><span>'+esc(v[2])+'</span></div>').join("")+'</div>';
+ html+='<div class="kg-actions"><button type="button" data-kg="prev" '+(s.pos===0?'disabled':'')+'>← 이전</button><button type="button" data-kg="next" '+(s.pos===s.ids.length-1?'disabled':'')+'>다음 →</button>'+(s.graded?'':'<button type="button" class="kg-primary" data-kg="grade" '+(count(s)!==s.ids.length?'disabled':'')+'>채점하기 ('+count(s)+'/'+s.ids.length+')</button>')+'</div></div>';
+ app.innerHTML=html;
+}
+app.addEventListener("change",e=>{if(e.target.id==="kg-set-56"){state.selected=e.target.value;save();render();}});
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-kg]");if(!b||b.disabled)return;
+ const s=session(),id=s.ids[s.pos],i=Number(b.dataset.i);
+ switch(b.dataset.kg){
+ case "pick":if(!s.graded&&i>=0&&i<4)s.answers[id]=i;break;
+ case "go":if(i>=0&&i<s.ids.length)s.pos=i;break;
+ case "prev":s.pos=Math.max(0,s.pos-1);break;
+ case "next":s.pos=Math.min(s.ids.length-1,s.pos+1);break;
+ case "grade":
+  if(s.graded||count(s)!==s.ids.length)return;
+  s.graded=true;s.pos=0;
+  for(const k of s.ids){const old=state.stats[k]||{attempts:0,correct:0};const ok=s.answers[k]===lookup[k].a;state.stats[k]={attempts:old.attempts+1,correct:old.correct+(ok?1:0),wrong:!ok};}
+  break;
+ case "retry":
+  if(count(s)>0&&!confirm("이 세트의 현재 답안을 지우고 새로 풀까요? 이전 채점 기록은 유지됩니다."))return;
+  state.sessions[state.selected]=fresh(state.selected==="wrong"?wrongIds():range(Number(state.selected)));break;
+ case "wrong":
+  if(!wrongIds().length)return;
+  if(state.sessions.wrong&&!state.sessions.wrong.graded&&count(state.sessions.wrong)>0&&!confirm("기존 오답 답안을 지우고 현재 오답으로 새로 시작할까요?"))return;
+  state.selected="wrong";state.sessions.wrong=fresh(wrongIds());break;
+ default:return;
+ }
+ save();render();
+});
+if(location.hash==="#lesson56-grammar")panel.open=true;
 render();
 })();
 
