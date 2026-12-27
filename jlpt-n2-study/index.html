@@ -231,6 +231,15 @@
 #daily-intensive .di-word b{font-size:16px;color:#204963}
 #daily-intensive .di-section{border-top:1px solid #d7e4ec;margin:18px 0;padding-top:12px}
 #daily-intensive .di-reading{padding:12px;background:#f0f5fa;border:1px solid #d7e4ec;border-radius:9px;margin:10px 0 14px;white-space:pre-wrap;font-size:16px;line-height:1.85}
+#daily-intensive .di-reading .di-lookup{display:inline;min-height:0;border:0;border-radius:2px;background:transparent;padding:0;vertical-align:baseline;color:#194e75;font:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;white-space:nowrap;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:#cfe5f4}
+#daily-intensive .di-reading .di-lookup:focus-visible{outline:2px solid #226b95;outline-offset:2px}
+#daily-intensive .di-dictionary{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:calc(100% - 16px);max-height:75vh;box-sizing:border-box;border:1px solid #b6d0df;border-radius:16px 16px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));background:#fff;color:#243748;box-shadow:0 -5px 30px #193d5833;overflow:auto}
+#daily-intensive .di-dictionary::backdrop{background:rgba(20,35,50,.32)}
+#daily-intensive .di-dict-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#daily-intensive .di-dict-word{color:#193d58;font-size:26px;font-weight:800;overflow-wrap:anywhere}
+#daily-intensive .di-dict-row{font-size:16px;line-height:1.65;margin:10px 0;overflow-wrap:anywhere}
+#daily-intensive .di-dict-label{display:block;font-size:12px;font-weight:700;color:#526e82}
+#daily-intensive .di-dict-form{font-size:13px;color:#526e82;margin:4px 0}
 #daily-intensive .di-q{border:1px solid #dce7ed;border-radius:10px;padding:12px;margin:10px 0;background:#fff}
 #daily-intensive .di-q p{font-size:16px;font-weight:650;margin:0 0 10px;white-space:pre-wrap}
 #daily-intensive .di-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1216,6 +1225,50 @@ const app=document.getElementById("daily-intensive-app"),panel=document.getEleme
 const KEY="jlpt_daily_intensive_v1",CACHE="jlpt_daily_intensive_data_v1";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const numbers=["①","②","③","④"];
+// Optional passage glossary: [surface, dictionary form, reading, contextual Korean meaning, Korean hanja gloss].
+let dictionaryEntries=[];
+let kanjiGloss={};
+try{kanjiGloss=JSON.parse(document.getElementById("archiveData").textContent).kanjiGloss||{};}catch(e){}
+function kanjiFor(word){
+ const chars=[...new Set([...word].filter(c=>/\p{Script=Han}/u.test(c)))];
+ return chars.map(c=>c+" "+(kanjiGloss[c]||"훈음 미등록")).join(" · ");
+}
+function passageHTML(p,d){
+ const bySurface=new Map();
+ for(const [word,surface] of p.targets||[]){
+  const v=d.vocab.find(x=>x[0]===word);
+  if(v&&surface)bySurface.set(surface,[surface,word,v[1],v[2],kanjiFor(word)]);
+ }
+ for(const e of p.glossary||[]){
+  if(Array.isArray(e)&&e.length>=5&&typeof e[0]==="string"&&e[0]&&e.slice(1,5).every(x=>typeof x==="string")&&p.text.includes(e[0]))bySurface.set(e[0],e);
+ }
+ const entries=[...bySurface.values()].sort((a,b)=>b[0].length-a[0].length);
+ if(!entries.length)return esc(p.text);
+ let out="",offset=0;
+ while(offset<p.text.length){
+  const entry=entries.find(e=>p.text.startsWith(e[0],offset));
+  if(entry){
+   const id=dictionaryEntries.push(entry)-1;
+   out+='<button type="button" class="di-lookup" data-di="word" data-word="'+id+'" aria-haspopup="dialog" aria-label="'+esc(entry[0])+' 뜻 보기">'+esc(entry[0])+'</button>';
+   offset+=entry[0].length;
+  }else{out+=esc(p.text[offset]);offset++;}
+ }
+ return out;
+}
+function openDictionary(id){
+ const item=dictionaryEntries[id],dlg=app.querySelector(".di-dictionary");
+ if(!item||!dlg)return;
+ const [surface,word,reading,meaning,hanja]=item;
+ dlg.querySelector(".di-dict-word").textContent=surface;
+ dlg.querySelector(".di-dict-form").textContent=surface!==word?"원형: "+word:"";
+ dlg.querySelector("[data-dict-reading]").textContent=reading;
+ dlg.querySelector("[data-dict-meaning]").textContent=meaning;
+ dlg.querySelector("[data-dict-hanja]").textContent=hanja||"한자 없음";
+ if(!dlg.open)dlg.showModal();
+}
+function dictionaryHTML(){
+ return '<dialog class="di-dictionary" aria-labelledby="di-dict-title"><div class="di-dict-head"><div id="di-dict-title" class="di-dict-word" lang="ja"></div><form method="dialog"><button type="submit" autofocus>닫기 ×</button></form></div><div class="di-dict-form"></div><div class="di-dict-row"><span class="di-dict-label">요미카타 (원형)</span><span lang="ja" data-dict-reading></span></div><div class="di-dict-row"><span class="di-dict-label">한국어 뜻</span><span data-dict-meaning></span></div><div class="di-dict-row"><span class="di-dict-label">한국식 한자 훈음</span><span data-dict-hanja></span></div></dialog>';
+}
 let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",warning="";
 try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.schema===1&&p.days&&typeof p.days==="object")progress=p;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch(e){warning="학습 기록을 저장할 수 없습니다."}}
@@ -1230,23 +1283,27 @@ function questionHTML(q,s,n){
  return html+'</div>';
 }
 function render(){
+ dictionaryEntries=[];
  const d=getDay();if(!d){app.innerHTML='<p class="di-hint">학습 자료를 아직 불러오지 못했습니다. 인터넷 연결 후 새로고침하세요.</p><button data-di="reload">다시 불러오기</button>';return;}
  const s=getState(),qs=questions(d);const done=qs.filter(q=>goodAnswer(s,q)).length,correct=qs.filter(q=>s.answers[q.id]===q.a).length;
  let content='<p class="di-hint">매일 어휘 20개를 암기하고, 그 20개가 들어간 독해 2지문을 읽은 뒤 문법 문제를 풉니다. 정답은 12문제 모두 제출한 뒤 공개됩니다.</p><div class="di-top"><label for="di-day">학습일</label><select id="di-day">'+data.slice().reverse().map(x=>'<option value="'+x.day+'" '+(x.day===d.day?'selected':'')+'>DAY '+x.day+' · '+esc(x.date)+(progress.days[String(x.day)]?.graded?' · 채점 완료':'')+'</option>').join("")+'</select><button data-di="latest">최신 DAY</button><button data-di="reset">선택 DAY 다시 풀기</button></div>';
  content+='<div class="di-metric" role="status">'+(s.graded?'점수 '+correct+' / '+qs.length+' ('+Math.round(correct/qs.length*100)+'점) · 아래에서 해설 확인':'DAY '+d.day+' · '+done+' / '+qs.length+'문제 선택 완료 · 채점 전 정답 비공개')+'</div>'+(loadNote?'<p class="di-hint">'+esc(loadNote)+'</p>':'')+(warning?'<p class="di-hint">'+esc(warning)+'</p>':'');
  content+='<div class="di-section"><h3>1. 핵심 어휘 20개 (30분)</h3><button data-di="hide">'+(hide?'읽기·뜻 보이기':'읽기·뜻 가리기')+'</button><div class="di-vocab">'+d.vocab.map(v=>'<div class="di-word"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+(hide?'—':esc(v[1]))+'</span><span>'+(hide?'—':esc(v[2]))+'</span></div>').join("")+'</div></div>';
- content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3>';
+ content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3><p class="di-hint">밑줄 친 단어를 누르면 요미카타·한국어 뜻·한자 훈음을 확인할 수 있습니다. 정답과 전체 해석은 채점 후 공개됩니다.</p>';
  d.reading.forEach((p,i)=>{
-  content+='<h4>독해 '+(i+1)+' · '+esc(p.title)+'</h4><div class="di-reading" lang="ja">'+esc(p.text)+'</div>';
+  content+='<h4>독해 '+(i+1)+' · '+esc(p.title)+'</h4><div class="di-reading" lang="ja">'+passageHTML(p,d)+'</div>';
   p.questions.forEach((q,j)=>{content+=questionHTML({id:"r"+i+"-"+j,...q},s,i*2+j+1)});
   if(s.graded){content+='<details class="di-explain"><summary>지문 전체 해석 및 핵심 어휘 10개</summary><p>'+esc(p.translation)+'</p><p>'+p.targets.map(([word,surface])=>{const v=d.vocab.find(x=>x[0]===word);return '<b lang="ja">'+esc(surface)+'</b> ('+esc(v?.[1])+') '+esc(v?.[2]);}).join(' · ')+'</p></details>';}
  });content+='</div><div class="di-section"><h3>3. 문법 8문제 (20분)</h3>';
  d.grammar.forEach((q,j)=>content+=questionHTML({id:"g"+j,...q},s,j+1));
  content+='</div><div class="di-section"><h3>4. 청해·섀도잉 (20분)</h3><p class="di-hint">'+esc(d.listening)+'</p></div><div class="di-sticky"><span aria-live="polite">'+(s.graded?correct+' / '+qs.length+' 정답':done+' / '+qs.length+' 선택 완료')+'</span>'+(s.graded?'<button data-di="reset">다시 풀기</button>':'<button class="di-primary" data-di="grade" '+(done!==qs.length?'disabled':'')+'>채점하기</button>')+'</div>';
- app.innerHTML=content;
+ app.innerHTML=content+dictionaryHTML();
+ const dlg=app.querySelector(".di-dictionary");
+ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 }
 app.addEventListener("change",e=>{if(e.target.id==="di-day"){selected=Number(e.target.value);hide=false;render();}});
 app.addEventListener("click",e=>{const b=e.target.closest("button[data-di]");if(!b||b.disabled)return;const action=b.dataset.di;
+ if(action==="word"){openDictionary(Number(b.dataset.word));return;}
  if(action==="reload"){location.reload();return;}
  if(action==="latest"){selected=data.at(-1)?.day;hide=false;render();return;}
  const d=getDay();if(!d)return;const s=getState(),qs=questions(d);
