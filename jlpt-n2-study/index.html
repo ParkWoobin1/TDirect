@@ -216,7 +216,34 @@
 #kg-app-56 .kg-warn{color:#98432c;font-size:12px;margin:5px 0}
 @media(max-width:480px){#kg-app-56{padding:10px}#kg-app-56 .kg-options{grid-template-columns:1fr}#kg-app-56 .kg-card{padding:12px 9px}}
 
-</style></head><body><header><div class="wrap"><h1>JLPT N2 연상 암기 문제집</h1><p>623개 어휘 · 42세트 · 독해 126문제 · 5개씩 인출 학습</p></div></header><main class="wrap"><section class="pwa-panel" aria-label="앱 관리"><div class="pwa-top"><div><strong>앱 업데이트 및 학습 기록</strong><div id="pwa-version" class="pwa-small"></div><div id="pwa-status" class="pwa-small" role="status" aria-live="polite"></div></div><button type="button" id="pwa-check">업데이트 확인</button></div><details><summary>학습 기록 백업 · 복원</summary><p>학습 진도, 오답, 독해, 간격 복습 기록을 기기에 파일로 저장합니다. 다른 기기나 주소로 옮길 때 백업 파일을 복원하세요.</p><div id="pwa-count" class="pwa-small"></div><div class="pwa-actions"><button type="button" id="pwa-export">백업 파일 저장</button><button type="button" id="pwa-import">백업 파일 복원</button><input type="file" id="pwa-file" accept=".json,application/json" hidden></div><details><summary>파일 저장이 안 될 경우: 텍스트 백업</summary><textarea id="pwa-text" rows="4" placeholder="백업 내용을 복사하거나 여기에 붙여넣으세요."></textarea><div class="pwa-actions"><button type="button" id="pwa-copy">백업 텍스트 표시·복사</button><button type="button" id="pwa-paste">텍스트 복원</button></div></details><p id="pwa-backup-msg" role="status" aria-live="polite"></p></details></section><details class="kg-panel" id="lesson56-grammar" open>
+
+#daily-intensive{background:#fff;border:1px solid #d4e2ea;border-radius:14px;margin:14px 0;overflow:hidden;color:#243748}
+#daily-intensive>summary{padding:15px 16px;background:#edf4f8;color:#193d58;font-size:18px;font-weight:800;cursor:pointer}
+#daily-intensive-app{padding:14px;max-width:960px;margin:auto}
+#daily-intensive .di-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:6px 0 14px}
+#daily-intensive button,#daily-intensive select{min-height:42px;border:1px solid #bfd4e1;border-radius:9px;background:#fff;color:#244b64;font-size:14px;padding:8px 12px}
+#daily-intensive button{font-weight:700;cursor:pointer}#daily-intensive button:disabled{cursor:default;opacity:.65}
+#daily-intensive .di-primary{background:#226b95;color:white;border-color:#226b95}
+#daily-intensive .di-hint{font-size:13px;color:#526e82;margin:4px 0 12px}
+#daily-intensive .di-metric{padding:12px;background:#f0f6f9;border-radius:9px;font-weight:700;margin:8px 0 14px}
+#daily-intensive .di-vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+#daily-intensive .di-word{display:grid;grid-template-columns:minmax(65px,1fr) minmax(0,1.1fr) minmax(0,1.25fr);gap:5px;border:1px solid #d8e4eb;background:#f8fbfc;border-radius:7px;padding:7px;font-size:13px;align-items:center;overflow-wrap:anywhere}
+#daily-intensive .di-word b{font-size:16px;color:#204963}
+#daily-intensive .di-section{border-top:1px solid #d7e4ec;margin:18px 0;padding-top:12px}
+#daily-intensive .di-reading{padding:12px;background:#f0f5fa;border:1px solid #d7e4ec;border-radius:9px;margin:10px 0 14px;white-space:pre-wrap;font-size:16px;line-height:1.85}
+#daily-intensive .di-q{border:1px solid #dce7ed;border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+#daily-intensive .di-q p{font-size:16px;font-weight:650;margin:0 0 10px;white-space:pre-wrap}
+#daily-intensive .di-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#daily-intensive .di-options button{font-weight:500;text-align:left;white-space:normal;line-height:1.5;font-size:15px}
+#daily-intensive .di-options button.di-selected{background:#dbeefa;border-color:#226b95}
+#daily-intensive .di-options button.di-correct{background:#e3f5e7;border-color:#508b61;color:#185829;opacity:1}
+#daily-intensive .di-options button.di-wrong{background:#ffebea;border-color:#ae5551;color:#922b28;opacity:1}
+#daily-intensive .di-explain{font-size:14px;line-height:1.7;margin-top:10px;padding:10px;background:#f2f8fb;border-radius:8px}
+#daily-intensive .di-explain b{color:#204963}
+#daily-intensive .di-explain p{font-size:14px;font-weight:400;margin:4px 0}
+#daily-intensive .di-sticky{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border-top:1px solid #d7e4ec;padding:10px 0;z-index:2}
+@media(max-width:640px){#daily-intensive-app{padding:10px}#daily-intensive .di-vocab,#daily-intensive .di-options{grid-template-columns:1fr}}
+</style></head><body><header><div class="wrap"><h1>JLPT N2 연상 암기 문제집</h1><p>623개 어휘 · 42세트 · 독해 126문제 · 5개씩 인출 학습</p></div></header><main class="wrap"><section class="pwa-panel" aria-label="앱 관리"><div class="pwa-top"><div><strong>앱 업데이트 및 학습 기록</strong><div id="pwa-version" class="pwa-small"></div><div id="pwa-status" class="pwa-small" role="status" aria-live="polite"></div></div><button type="button" id="pwa-check">업데이트 확인</button></div><details><summary>학습 기록 백업 · 복원</summary><p>학습 진도, 오답, 독해, 간격 복습 기록을 기기에 파일로 저장합니다. 다른 기기나 주소로 옮길 때 백업 파일을 복원하세요.</p><div id="pwa-count" class="pwa-small"></div><div class="pwa-actions"><button type="button" id="pwa-export">백업 파일 저장</button><button type="button" id="pwa-import">백업 파일 복원</button><input type="file" id="pwa-file" accept=".json,application/json" hidden></div><details><summary>파일 저장이 안 될 경우: 텍스트 백업</summary><textarea id="pwa-text" rows="4" placeholder="백업 내용을 복사하거나 여기에 붙여넣으세요."></textarea><div class="pwa-actions"><button type="button" id="pwa-copy">백업 텍스트 표시·복사</button><button type="button" id="pwa-paste">텍스트 복원</button></div></details><p id="pwa-backup-msg" role="status" aria-live="polite"></p></details></section><details id="daily-intensive" open><summary>매일 N2 집중 학습 · DAY별 어휘 20개 + 독해 + 문법</summary><div id="daily-intensive-app"><p class="di-hint">오늘의 학습 자료를 불러오는 중…</p></div></details><details class="kg-panel" id="lesson56-grammar" open>
 <summary>第5課・第6課 어휘 × 문법 변형 60문제 + 추가 문법 20문제</summary>
 <p style="margin:10px 14px 0"><a href="#focus-grammar" style="color:#226b95;font-weight:750">추가 문법 집중 20문제 바로 풀기 (さえ・を占める・つつある)</a></p><div id="kg-app-56"></div>
 </details>
@@ -867,7 +894,7 @@ renderJ();
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const KEYS=["jlpt_n2_507_daily_15_v2_mcq","jlpt_n2_exam_vocabulary_v1","jlpt_jpt_2027_v1","jlpt_kanji_grammar_160_v1","jlpt_kanji_grammar_160_v2","jlpt_lesson56_grammar_60_v1"];
+const KEYS=["jlpt_n2_507_daily_15_v2_mcq","jlpt_n2_exam_vocabulary_v1","jlpt_jpt_2027_v1","jlpt_kanji_grammar_160_v1","jlpt_kanji_grammar_160_v2","jlpt_lesson56_grammar_60_v1","jlpt_daily_intensive_v1"];
 const version=document.querySelector('meta[name="jlpt-build"]').content;
 const published=/^[a-f0-9]{16}$/.test(version)&&location.hostname.toLowerCase()==="parkwoobin1.github.io";
 const status=$("pwa-status"),button=$("pwa-check"),message=$("pwa-backup-msg");
@@ -887,12 +914,13 @@ function validate(b){
  if(KEYS[0] in r){const d=r[KEYS[0]];if(!obj(d)||!Number.isInteger(d.selected)||d.selected<1||!obj(d.days)||("review" in d&&!obj(d.review))||Object.entries(d.days).some(([k,v])=>!/^[1-9]\d*$/.test(k)||!obj(v)||!["idle","learn","micro","recall","done","spaced"].includes(v.phase)))throw Error("학습 기록의 구조가 올바르지 않습니다.");}
  if(KEYS[1] in r){const a=r[KEYS[1]];if(!obj(a)||("marks" in a&&!obj(a.marks)))throw Error("어휘 기록의 구조가 올바르지 않습니다.");}
  if(KEYS[2] in r){const j=r[KEYS[2]];if(!obj(j)||j.schema!==1||!obj(j.stats)||!Number.isInteger(j.group)||j.group<0||j.group>5||!Number.isInteger(j.batch)||j.batch<0||j.batch>2)throw Error("JPT 학습 기록 구조가 올바르지 않습니다.");}
- for(const key of KEYS.slice(3))if(key in r){
+ for(const key of KEYS.slice(3,6))if(key in r){
  const k=r[key], max=key===KEYS[5]?80:160, sets=max/20, validSet=x=>x==="wrong"||(/^[1-8]$/).test(x)&&Number(x)<=sets, num=x=>Number.isInteger(x)&&x>=1&&x<=max;
  if(!obj(k)||k.schema!==1||!validSet(k.selected)||!obj(k.sessions)||!obj(k.stats))throw Error("한자·문법 학습 기록의 구조가 올바르지 않습니다.");
  for(const [id,t] of Object.entries(k.stats)){if(!num(Number(id))||!obj(t)||!Number.isInteger(t.attempts)||t.attempts<1||!Number.isInteger(t.correct)||t.correct<0||t.correct>t.attempts||typeof t.wrong!=="boolean")throw Error("한자·문법 채점 기록이 올바르지 않습니다.");}
  for(const [id,t] of Object.entries(k.sessions)){if(!validSet(id)||!obj(t)||!Array.isArray(t.ids)||t.ids.some(x=>!num(x))||new Set(t.ids).size!==t.ids.length||!obj(t.answers)||!Number.isInteger(t.pos)||t.pos<0||t.pos>=Math.max(1,t.ids.length)||typeof t.graded!=="boolean"||Object.entries(t.answers).some(([i,a])=>!t.ids.includes(Number(i))||!Number.isInteger(a)||a<0||a>3))throw Error("한자·문법 시험 기록이 올바르지 않습니다.");}
  }
+ if(KEYS[6] in r){const p=r[KEYS[6]];if(!obj(p)||p.schema!==1||!obj(p.days)||Object.entries(p.days).some(([k,d])=>!/^\d+$/.test(k)||!obj(d)||typeof d.graded!=="boolean"||!obj(d.answers)||Object.entries(d.answers).some(([id,a])=>!(/^(r[01]-[01]|g[0-7])$/).test(id)||!Number.isInteger(a)||a<0||a>3)))throw Error("매일 학습 기록 형식이 올바르지 않습니다.");}
  return b;
 }
 function exportText(){const b=readBackup();if(!Object.keys(b.records).length)throw Error("이 브라우저에 저장된 학습 기록이 없습니다. 기존 앱을 삭제하지 마세요.");return JSON.stringify(b,null,2);}
@@ -1180,4 +1208,60 @@ function openFocus(){if(location.hash==="#focus-grammar"){panel.open=true;state.
 render();
 })();
 
-</script></body></html>
+</script>
+<script>
+(function(){
+"use strict";
+const app=document.getElementById("daily-intensive-app"),panel=document.getElementById("daily-intensive");
+const KEY="jlpt_daily_intensive_v1",CACHE="jlpt_daily_intensive_data_v1";
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const numbers=["①","②","③","④"];
+let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",warning="";
+try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.schema===1&&p.days&&typeof p.days==="object")progress=p;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch(e){warning="학습 기록을 저장할 수 없습니다."}}
+function getDay(){return data.find(x=>x.day===selected);}
+function getState(){const id=String(selected);if(!progress.days[id]||!progress.days[id].answers||typeof progress.days[id].answers!=="object")progress.days[id]={answers:{},graded:false};return progress.days[id];}
+function questions(d){return d.reading.flatMap((p,i)=>p.questions.map((q,j)=>({id:"r"+i+"-"+j,...q}))).concat(d.grammar.map((q,j)=>({id:"g"+j,...q})));}
+function goodAnswer(s,q){return Number.isInteger(s.answers[q.id])&&s.answers[q.id]>=0&&s.answers[q.id]<4;}
+function questionHTML(q,s,n){
+ const sel=s.answers[q.id],graded=s.graded===true;
+ let html='<div class="di-q"><p lang="ja">'+n+'. '+esc(q.q)+'</p><div class="di-options" role="group" aria-label="'+n+'번 선택지">'+q.options.map((opt,i)=>'<button type="button" lang="ja" data-di="pick" data-id="'+esc(q.id)+'" data-index="'+i+'" aria-pressed="'+(sel===i)+'" class="'+(graded?(i===q.a?"di-correct":i===sel?"di-wrong":""):(i===sel?"di-selected":""))+'" '+(graded?"disabled":"")+'>'+numbers[i]+' '+esc(opt)+'</button>').join("")+'</div>';
+ if(graded){html+='<div class="di-explain"><b>'+(sel===q.a?"정답":"오답")+' · '+numbers[q.a]+' '+esc(q.options[q.a])+'</b>'+(q.form?'<p><b>접속·문법:</b> '+esc(q.form)+'</p>':'<p><b>정답 근거:</b> '+esc(q.explanation)+'</p>')+(q.translation?'<p><b>해석:</b> '+esc(q.translation)+'</p>':'')+(q.form?'<p><b>해설:</b> '+esc(q.explanation)+'</p>':'')+'</div>';}
+ return html+'</div>';
+}
+function render(){
+ const d=getDay();if(!d){app.innerHTML='<p class="di-hint">학습 자료를 아직 불러오지 못했습니다. 인터넷 연결 후 새로고침하세요.</p><button data-di="reload">다시 불러오기</button>';return;}
+ const s=getState(),qs=questions(d);const done=qs.filter(q=>goodAnswer(s,q)).length,correct=qs.filter(q=>s.answers[q.id]===q.a).length;
+ let content='<p class="di-hint">매일 어휘 20개를 암기하고, 그 20개가 들어간 독해 2지문을 읽은 뒤 문법 문제를 풉니다. 정답은 12문제 모두 제출한 뒤 공개됩니다.</p><div class="di-top"><label for="di-day">학습일</label><select id="di-day">'+data.slice().reverse().map(x=>'<option value="'+x.day+'" '+(x.day===d.day?'selected':'')+'>DAY '+x.day+' · '+esc(x.date)+(progress.days[String(x.day)]?.graded?' · 채점 완료':'')+'</option>').join("")+'</select><button data-di="latest">최신 DAY</button><button data-di="reset">선택 DAY 다시 풀기</button></div>';
+ content+='<div class="di-metric" role="status">'+(s.graded?'점수 '+correct+' / '+qs.length+' ('+Math.round(correct/qs.length*100)+'점) · 아래에서 해설 확인':'DAY '+d.day+' · '+done+' / '+qs.length+'문제 선택 완료 · 채점 전 정답 비공개')+'</div>'+(loadNote?'<p class="di-hint">'+esc(loadNote)+'</p>':'')+(warning?'<p class="di-hint">'+esc(warning)+'</p>':'');
+ content+='<div class="di-section"><h3>1. 핵심 어휘 20개 (30분)</h3><button data-di="hide">'+(hide?'읽기·뜻 보이기':'읽기·뜻 가리기')+'</button><div class="di-vocab">'+d.vocab.map(v=>'<div class="di-word"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+(hide?'—':esc(v[1]))+'</span><span>'+(hide?'—':esc(v[2]))+'</span></div>').join("")+'</div></div>';
+ content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3>';
+ d.reading.forEach((p,i)=>{
+  content+='<h4>독해 '+(i+1)+' · '+esc(p.title)+'</h4><div class="di-reading" lang="ja">'+esc(p.text)+'</div>';
+  p.questions.forEach((q,j)=>{content+=questionHTML({id:"r"+i+"-"+j,...q},s,i*2+j+1)});
+  if(s.graded){content+='<details class="di-explain"><summary>지문 전체 해석 및 핵심 어휘 10개</summary><p>'+esc(p.translation)+'</p><p>'+p.targets.map(([word,surface])=>{const v=d.vocab.find(x=>x[0]===word);return '<b lang="ja">'+esc(surface)+'</b> ('+esc(v?.[1])+') '+esc(v?.[2]);}).join(' · ')+'</p></details>';}
+ });content+='</div><div class="di-section"><h3>3. 문법 8문제 (20분)</h3>';
+ d.grammar.forEach((q,j)=>content+=questionHTML({id:"g"+j,...q},s,j+1));
+ content+='</div><div class="di-section"><h3>4. 청해·섀도잉 (20분)</h3><p class="di-hint">'+esc(d.listening)+'</p></div><div class="di-sticky"><span aria-live="polite">'+(s.graded?correct+' / '+qs.length+' 정답':done+' / '+qs.length+' 선택 완료')+'</span>'+(s.graded?'<button data-di="reset">다시 풀기</button>':'<button class="di-primary" data-di="grade" '+(done!==qs.length?'disabled':'')+'>채점하기</button>')+'</div>';
+ app.innerHTML=content;
+}
+app.addEventListener("change",e=>{if(e.target.id==="di-day"){selected=Number(e.target.value);hide=false;render();}});
+app.addEventListener("click",e=>{const b=e.target.closest("button[data-di]");if(!b||b.disabled)return;const action=b.dataset.di;
+ if(action==="reload"){location.reload();return;}
+ if(action==="latest"){selected=data.at(-1)?.day;hide=false;render();return;}
+ const d=getDay();if(!d)return;const s=getState(),qs=questions(d);
+ if(action==="hide"){hide=!hide;render();return;}
+ if(action==="pick"){const id=b.dataset.id,i=Number(b.dataset.index);if(s.graded||!qs.some(q=>q.id===id)||!Number.isInteger(i)||i<0||i>3)return;s.answers[id]=i;save();render();app.querySelector('button[data-id="'+id+'"][data-index="'+i+'"]')?.focus({preventScroll:true});return;}
+ if(action==="grade"){if(qs.some(q=>!goodAnswer(s,q)))return;s.graded=true;save();render();return;}
+ if(action==="reset"){if(Object.keys(s.answers).length&&!confirm("이 DAY의 현재 답안을 초기화하고 새로 풀까요?"))return;progress.days[String(d.day)]={answers:{},graded:false};save();render();return;}
+});
+function openHash(){if(location.hash==="#daily-intensive")panel.open=true;}
+window.addEventListener("hashchange",openHash);openHash();
+(async()=>{
+ try{const response=await fetch("./daily-lessons.json",{cache:"no-store"});if(!response.ok)throw Error("자료 없음");const json=await response.json();if(json.schema!==1||!Array.isArray(json.days)||!json.days.length)throw Error("자료 형식 오류");data=json.days.slice().sort((a,b)=>a.day-b.day);try{localStorage.setItem(CACHE,JSON.stringify(json));}catch(e){}}
+ catch(e){try{const old=JSON.parse(localStorage.getItem(CACHE)||"null");if(old?.schema===1&&Array.isArray(old.days)){data=old.days.slice().sort((a,b)=>a.day-b.day);loadNote="오프라인 · 마지막으로 받아 둔 자료를 표시합니다.";}}catch(_){}}
+ selected=data.at(-1)?.day??null;render();
+})();
+})();
+</script>
+</body></html>
