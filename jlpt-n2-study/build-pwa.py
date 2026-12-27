@@ -3,8 +3,32 @@ import hashlib, json, pathlib, shutil, struct, zlib
 src=pathlib.Path(__file__).resolve().parent
 out=pathlib.Path("_jlpt_site/jlpt-n2-study")
 out.mkdir(parents=True, exist_ok=True)
+daily_files=sorted(src.glob("daily-lessons-????-??.json"))
 names=("index.html","manifest.webmanifest","sw.js","build-pwa.py")
-version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)).hexdigest()[:16]
+days=[]
+for f in daily_files:
+    payload=json.loads(f.read_text(encoding="utf-8"))
+    assert payload.get("schema")==1 and isinstance(payload.get("days"),list), f"Invalid daily schema: {f}"
+    for d in payload["days"]:
+        assert isinstance(d["day"],int) and d["day"]>=1 and d["date"].startswith(f.stem[-7:]), f"Invalid day/date: {d}"
+        assert len(d["vocab"])==20 and all(len(v)==3 and all(v) for v in d["vocab"])
+        words={v[0] for v in d["vocab"]}
+        assert len(words)==20 and len(d["reading"])==2 and len(d["grammar"])==8
+        designated=[]
+        for p in d["reading"]:
+            assert len(p["targets"])==10 and len(p["questions"])==2 and p["text"] and p["translation"]
+            for word,surface in p["targets"]:
+                assert word in words and surface and surface in p["text"], (d["day"],word,surface)
+                designated.append(word)
+        assert len(designated)==20 and set(designated)==words, f"Missing or duplicate target: DAY {d['day']}"
+        for q in [q for p in d["reading"] for q in p["questions"]]+d["grammar"]:
+            assert q["q"] and len(q["options"])==4 and len(set(q["options"]))==4 and type(q["a"]) is int and 0<=q["a"]<4 and q["explanation"]
+        assert all(q["form"] and q["translation"] for q in d["grammar"]) and d["listening"]
+        days.append(d)
+days.sort(key=lambda d:d["day"])
+assert days and len({d["date"] for d in days})==len(days) and [d["day"] for d in days]==list(range(1,len(days)+1)), "Daily lesson dates/IDs must be unique and sequential"
+version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)).hexdigest()[:16]
+(out/"daily-lessons.json").write_text(json.dumps({"schema":1,"days":days},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 for name in names[:3]:
     content=(src/name).read_text(encoding="utf-8").replace("__JLPT_BUILD_ID__",version)
     (out/name).write_text(content,encoding="utf-8")
