@@ -13,7 +13,13 @@ for f in daily_files:
         assert isinstance(d["day"],int) and d["day"]>=1 and d["date"].startswith(f.stem[-7:]), f"Invalid day/date: {d}"
         assert len(d["vocab"])==20 and all(len(v)==3 and all(v) for v in d["vocab"])
         words={v[0] for v in d["vocab"]}
-        assert len(words)==20 and len(d["reading"])==2 and len(d["grammar"])==8
+        assert len(words)==20 and len(d["reading"])==2 and len(d["grammar"]) in (8,20)
+        extra_words=set(words)
+        for group in d.get("extraVocab",[]):
+            assert group["title"] and isinstance(group["words"],list) and group["words"]
+            for v in group["words"]:
+                assert len(v)==3 and all(v) and v[0] not in extra_words, (d["day"],v)
+                extra_words.add(v[0])
         designated=[]
         for p in d["reading"]:
             assert len(p["targets"])==10 and len(p["questions"])==2 and p["text"] and p["translation"]
