@@ -1283,18 +1283,28 @@ function questionHTML(q,s,n){
  return html+'</div>';
 }
 function render(){
+ const expandedExtra=new Set([...app.querySelectorAll("details[data-extra-group][open]")].map(el=>el.dataset.extraGroup));
  dictionaryEntries=[];
  const d=getDay();if(!d){app.innerHTML='<p class="di-hint">학습 자료를 아직 불러오지 못했습니다. 인터넷 연결 후 새로고침하세요.</p><button data-di="reload">다시 불러오기</button>';return;}
  const s=getState(),qs=questions(d);const done=qs.filter(q=>goodAnswer(s,q)).length,correct=qs.filter(q=>s.answers[q.id]===q.a).length;
- let content='<p class="di-hint">매일 어휘 20개를 암기하고, 그 20개가 들어간 독해 2지문을 읽은 뒤 문법 문제를 풉니다. 정답은 12문제 모두 제출한 뒤 공개됩니다.</p><div class="di-top"><label for="di-day">학습일</label><select id="di-day">'+data.slice().reverse().map(x=>'<option value="'+x.day+'" '+(x.day===d.day?'selected':'')+'>DAY '+x.day+' · '+esc(x.date)+(progress.days[String(x.day)]?.graded?' · 채점 완료':'')+'</option>').join("")+'</select><button data-di="latest">최신 DAY</button><button data-di="reset">선택 DAY 다시 풀기</button></div>';
+ let content='<p class="di-hint">매일 어휘 20개를 암기하고, 그 20개가 들어간 독해 2지문을 읽은 뒤 문법 문제를 풉니다. 정답은 '+qs.length+'문제 모두 제출한 뒤 공개됩니다.</p><div class="di-top"><label for="di-day">학습일</label><select id="di-day">'+data.slice().reverse().map(x=>'<option value="'+x.day+'" '+(x.day===d.day?'selected':'')+'>DAY '+x.day+' · '+esc(x.date)+(progress.days[String(x.day)]?.graded?' · 채점 완료':'')+'</option>').join("")+'</select><button data-di="latest">최신 DAY</button><button data-di="reset">선택 DAY 다시 풀기</button></div>';
  content+='<div class="di-metric" role="status">'+(s.graded?'점수 '+correct+' / '+qs.length+' ('+Math.round(correct/qs.length*100)+'점) · 아래에서 해설 확인':'DAY '+d.day+' · '+done+' / '+qs.length+'문제 선택 완료 · 채점 전 정답 비공개')+'</div>'+(loadNote?'<p class="di-hint">'+esc(loadNote)+'</p>':'')+(warning?'<p class="di-hint">'+esc(warning)+'</p>':'');
  content+='<div class="di-section"><h3>1. 핵심 어휘 20개 (30분)</h3><button data-di="hide">'+(hide?'읽기·뜻 보이기':'읽기·뜻 가리기')+'</button><div class="di-vocab">'+d.vocab.map(v=>'<div class="di-word"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+(hide?'—':esc(v[1]))+'</span><span>'+(hide?'—':esc(v[2]))+'</span></div>').join("")+'</div></div>';
+ if(Array.isArray(d.extraVocab)&&d.extraVocab.length){
+  const extraCount=d.extraVocab.reduce((sum,g)=>sum+(g.words?.length||0),0);
+  content+='<div class="di-section"><h3>추가 암기 어휘 '+extraCount+'개</h3><p class="di-hint">'+esc(d.sourceNote||'교재 사진에서 추출한 복습 어휘')+' · 먼저 핵심 20개를 외우고, 추가 목록은 주제별로 복습하세요. 위쪽 읽기·뜻 가리기 버튼은 이 목록에도 적용됩니다.</p>';
+  d.extraVocab.forEach((g,i)=>{
+   const key=String(d.day)+'-'+i;
+   content+='<details class="di-explain" data-extra-group="'+key+'" '+(expandedExtra.has(key)?'open':'')+'><summary><b>'+esc(g.title)+'</b> · '+g.words.length+'개</summary><div class="di-vocab">'+g.words.map(v=>'<div class="di-word"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+(hide?'—':esc(v[1]))+'</span><span>'+(hide?'—':esc(v[2]))+'</span></div>').join("")+'</div></details>';
+  });
+  content+='</div>';
+ }
  content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3><p class="di-hint">밑줄 친 단어를 누르면 요미카타·한국어 뜻·한자 훈음을 확인할 수 있습니다. 정답과 전체 해석은 채점 후 공개됩니다.</p>';
  d.reading.forEach((p,i)=>{
   content+='<h4>독해 '+(i+1)+' · '+esc(p.title)+'</h4><div class="di-reading" lang="ja">'+passageHTML(p,d)+'</div>';
   p.questions.forEach((q,j)=>{content+=questionHTML({id:"r"+i+"-"+j,...q},s,i*2+j+1)});
   if(s.graded){content+='<details class="di-explain"><summary>지문 전체 해석 및 핵심 어휘 10개</summary><p>'+esc(p.translation)+'</p><p>'+p.targets.map(([word,surface])=>{const v=d.vocab.find(x=>x[0]===word);return '<b lang="ja">'+esc(surface)+'</b> ('+esc(v?.[1])+') '+esc(v?.[2]);}).join(' · ')+'</p></details>';}
- });content+='</div><div class="di-section"><h3>3. 문법 8문제 (20분)</h3>';
+ });content+='</div><div class="di-section"><h3>3. 문법 '+d.grammar.length+'문제'+(d.grammar.length===8?' (20분)':' · 교재 사진 복습 특집')+'</h3>';
  d.grammar.forEach((q,j)=>content+=questionHTML({id:"g"+j,...q},s,j+1));
  content+='</div><div class="di-sticky"><span aria-live="polite">'+(s.graded?correct+' / '+qs.length+' 정답':done+' / '+qs.length+' 선택 완료')+'</span>'+(s.graded?'<button data-di="reset">다시 풀기</button>':'<button class="di-primary" data-di="grade" '+(done!==qs.length?'disabled':'')+'>채점하기</button>')+'</div>';
  app.innerHTML=content+dictionaryHTML();
