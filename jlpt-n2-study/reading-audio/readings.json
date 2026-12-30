@@ -19,12 +19,19 @@
       "を=を(助詞)"
     ],
     "source_sha256": "ebcfc3983e25badc87d1afc608a321ea56053f2938127471164b9b33516c3699",
-    "audio_sha256": "176b39135008dfe7b3fc977e80da584c2117e8becc5ec33854e6b72e4aa39bed",
-    "path": "reading-audio/day1-r1-ebcfc3983e25badc-176b39135008dfe7.mp3",
-    "duration_seconds": 28.1,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "e0d8b5062f1f900488ac70e6fb960b322571810914ca7f8ff548128fb9016b65",
+    "path": "reading-audio/day1-r1-ebcfc3983e25badc-e0d8b5062f1f9004.mp3",
+    "duration_seconds": 31.43,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "1659bf17116e637576c125a3b52c42050b6ee48163399ca446067f705b83d267",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 4,
+    "phoneme_count": 308,
+    "phoneme_sha256": "d120eccf30e0d2ad15c12632421ab0fd9e1c8783da6552d8242eed34e645a3d6",
+    "query_sha256": "95ac8a1ff66e919ef280e06ea26c0779f1afede5f6149219d24e9bb264f8b7a4"
   },
   {
     "day": 1,
@@ -42,12 +49,19 @@
       "へ=へ(助詞)"
     ],
     "source_sha256": "c06d9953280c692942e40c9272fddcd79d0b015ced83feb5553f0074baa01301",
-    "audio_sha256": "714895bccb18638ab1dd774a91fedceb98adf414c88756d5ed241fcb327e90e4",
-    "path": "reading-audio/day1-r2-c06d9953280c6929-714895bccb18638a.mp3",
-    "duration_seconds": 28.33,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "26286546977dddf6f584f7fc424414136005ed912f3885e7b5060de1ffcefb2a",
+    "path": "reading-audio/day1-r2-c06d9953280c6929-26286546977dddf6.mp3",
+    "duration_seconds": 31.2,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "e8ee1643d38ebede3783952cb30644303eec145f9ff7fea1b5603c71cffa3fc0",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 4,
+    "phoneme_count": 319,
+    "phoneme_sha256": "ad76c80e8448029acdbfbd5fd0e83680c2d05a6035bbf5b96e252b51193b06fc",
+    "query_sha256": "fc101dc447a548b79c2752b99e22f9d76694d1eb23251b28d3e3b78579a619af"
   },
   {
     "day": 2,
@@ -66,12 +80,19 @@
       "電気代=でんきだい"
     ],
     "source_sha256": "3b3d9447ae2f24453d674bca86b399fb7da67443d70af45ae131f81562e629e8",
-    "audio_sha256": "a6ad583f755b89012bbaa54196e6768a8b74711158873d22ba823c8acf12b80a",
-    "path": "reading-audio/day2-r1-3b3d9447ae2f2445-a6ad583f755b8901.mp3",
-    "duration_seconds": 32.15,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "6a6b77724e3b2a4e7769985e791f855b3c6ba08c316f218cd212c46bf9235e92",
+    "path": "reading-audio/day2-r1-3b3d9447ae2f2445-6a6b77724e3b2a4e.mp3",
+    "duration_seconds": 35.3,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "474632917f0fc369f6a7d3b013b4c39e1fd6ed402fa4e1b08f52fd7ce64f476f",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 339,
+    "phoneme_sha256": "5c0626ae6bb02f9326839b3ca8381d426a02fe6a8c1f23cfb313948d76e4f4af",
+    "query_sha256": "3480b3129929503c571ce5fa3e2b925c2961b9948bad34d02215d30e4fd2bffc"
   },
   {
     "day": 2,
@@ -94,12 +115,26 @@
       "誰も=だれも"
     ],
     "source_sha256": "b736b868fa9f9ba5911be9a02297b9ca243ef5e835700ad8be215dfd6da8d4a6",
-    "audio_sha256": "e36c0d86b38c23a69b43460122d666bdd2c43b2cc77bf5182dcefe8f92f1530a",
-    "path": "reading-audio/day2-r2-b736b868fa9f9ba5-e36c0d86b38c23a6.mp3",
-    "duration_seconds": 36.28,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "4ad642dfb9905cb3b0b0d048f87c5dff1e6e1f54efa55174669bc6cf25d1705c",
+    "path": "reading-audio/day2-r2-b736b868fa9f9ba5-4ad642dfb9905cb3.mp3",
+    "duration_seconds": 39.75,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "cbab828ff900040b2f8c7a76c765896834d442a5209d0a504083a0c672814f52",
-    "reading_verified": true
+    "reading_verified": true,
+    "nemo_replacements": [
+      {
+        "surface": "他の",
+        "spoken": "ほかの",
+        "count": 1
+      }
+    ],
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 6,
+    "phoneme_count": 381,
+    "phoneme_sha256": "86cef69f5e3d7592023f4e14432b3550b26c42768175275b52bf53cef5138770",
+    "query_sha256": "8866dc9e2c6ee3ea6b8c0759283805752db770a6ddfc16e113eef2b208ebb3f6"
   },
   {
     "day": 3,
@@ -121,12 +156,19 @@
       "長く=ながく"
     ],
     "source_sha256": "c46e004319b705554a588702235be51a431f58442fb71eda565c4cc3201406e9",
-    "audio_sha256": "dac4a5df14595358717d958c2dabd29e29f9a882faef125610a0271875a844ea",
-    "path": "reading-audio/day3-r1-c46e004319b70555-dac4a5df14595358.mp3",
-    "duration_seconds": 32.47,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "04702c0bad4de6a516cba99f60002ae2d73bebe66278839a977654d18b92552b",
+    "path": "reading-audio/day3-r1-c46e004319b70555-04702c0bad4de6a5.mp3",
+    "duration_seconds": 35.99,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "750f3fe33adceb21f5879335ec5335fdfb39510234a937125be30b1b2daf7c95",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 350,
+    "phoneme_sha256": "9115749b4571f7e9ee1446536627a31c66190260d4698362cfc9dc2fedd32d7a",
+    "query_sha256": "ff03d9b900e4a733e0ae42dc1d39c6dcc788f68291ef0196698ad8729041c709"
   },
   {
     "day": 3,
@@ -147,12 +189,19 @@
       "毎年=まいとし"
     ],
     "source_sha256": "bb7730a379d7ffb6811882d50b3ef1f642160ac38a9dce68e26ce633f2588a4b",
-    "audio_sha256": "e45a65a536afdcf003d6a1049a49b6f6123ed66ef97f2aeed97ab97aa053d408",
-    "path": "reading-audio/day3-r2-bb7730a379d7ffb6-e45a65a536afdcf0.mp3",
-    "duration_seconds": 33.94,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "7a049ce521882a1f4678cd2fe526d96564d9001c40ec2ecaea9ed002c2db81ac",
+    "path": "reading-audio/day3-r2-bb7730a379d7ffb6-7a049ce521882a1f.mp3",
+    "duration_seconds": 37.71,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "5a2a61e96f6e63e4af05d9c78ff0b9a5f0b65fff76f81853a0fb22853e970e94",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 381,
+    "phoneme_sha256": "ef69f12dbd3ac4f0d3ae089263b1781f1f5db99996f056137a76dd054524dd6d",
+    "query_sha256": "6c81bc25b062b617fe666f7d9b5a89bba36439e1d5b5293e3a60199977f2da20"
   },
   {
     "day": 4,
@@ -173,12 +222,19 @@
       "詳しい=くわしい"
     ],
     "source_sha256": "cc8a52166a0f8b50f3be5d90a73c2a3f369180c4e817958ec2e1d08f52c532fb",
-    "audio_sha256": "5c631e765d90a3d932c30d1f9ab4357b86ce2ce274ac434601d269dc38d3f730",
-    "path": "reading-audio/day4-r1-cc8a52166a0f8b50-5c631e765d90a3d9.mp3",
-    "duration_seconds": 27.45,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "521542b24680883bd396b0fc5889c85cb88f68b5625f3b7bc042924e628b1bd9",
+    "path": "reading-audio/day4-r1-cc8a52166a0f8b50-521542b24680883b.mp3",
+    "duration_seconds": 30.31,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "81a60fdbe7ea6f89edf045fcf08c0592383a060ba53b66635806713e21f12684",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 302,
+    "phoneme_sha256": "577bd86601181337aab87338572b65ad00b1771ddcc39d598894f5243f843ca7",
+    "query_sha256": "d6c2167e3de34b2f78282d5b69e3827a31e77aa3e79fd5d266e4051289ec4175"
   },
   {
     "day": 4,
@@ -202,12 +258,19 @@
       "快適=かいてき"
     ],
     "source_sha256": "68309eb948913c772cf5430ffa9c88dfe838d3713c71f22bf6b587d7b327fbb7",
-    "audio_sha256": "d40b44be98a7fc623465a2072bb82caf0a5b23e8e26941fe8b5701eb4075ae52",
-    "path": "reading-audio/day4-r2-68309eb948913c77-d40b44be98a7fc62.mp3",
-    "duration_seconds": 25.8,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "6a7c166b8e17a90f428deff48a39f9e431cf6c1018097dfb09e3eb1c6f4336c4",
+    "path": "reading-audio/day4-r2-68309eb948913c77-6a7c166b8e17a90f.mp3",
+    "duration_seconds": 28.45,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "af7035e4a64a66b68bb03ac62b460c3fe4b86b8388a30ddcedfd9f8f74f508c7",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 290,
+    "phoneme_sha256": "f9ec2367240917d712939fb36e4b1396a999600f70a54c029aaa06ec66b52b5a",
+    "query_sha256": "f2aa215afa77c45b0434bb6e1216bc8773b6e7b8562efb0efddde35d086e101d"
   },
   {
     "day": 5,
@@ -228,12 +291,26 @@
       "対象=たいしょう"
     ],
     "source_sha256": "2760ec6e96af43946db6e3d8f2592633834ce83258f9221a4f96f886b07e93e1",
-    "audio_sha256": "570a13169628cf5c46d48452de755481562c10e78b33a04820b3d764fa3d0f0c",
-    "path": "reading-audio/day5-r1-2760ec6e96af4394-570a13169628cf5c.mp3",
-    "duration_seconds": 24.12,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "59b2d4f13a63800f306f1f6d80fda8bf34eca387e1e8291f6dfd0da8efc49057",
+    "path": "reading-audio/day5-r1-2760ec6e96af4394-59b2d4f13a63800f.mp3",
+    "duration_seconds": 26.51,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "cd407bc645fdd3a05d6e599c3e309ad6153d5c37c1d013106e36d297731d874a",
-    "reading_verified": true
+    "reading_verified": true,
+    "nemo_replacements": [
+      {
+        "surface": "他の",
+        "spoken": "ほかの",
+        "count": 1
+      }
+    ],
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 4,
+    "phoneme_count": 275,
+    "phoneme_sha256": "0f67e1d6f8e38ab9781345a367e72ca9fff435eba7693399c2f15b6a9d44c87b",
+    "query_sha256": "e400547b4c0dbf83064afce6b919822bcab82f0e5036dcb6f8492d8efa20fcd1"
   },
   {
     "day": 5,
@@ -268,12 +345,26 @@
       }
     ],
     "source_sha256": "6153735de60bb9aa347660c1180d7ff3d8fad88814e8f68a12e8963d2c2388de",
-    "audio_sha256": "9ddf9d77e57791c1028a36996b5f8c76e6ceb751fc98de0d65c36bba2ab5c632",
-    "path": "reading-audio/day5-r2-6153735de60bb9aa-9ddf9d77e57791c1.mp3",
-    "duration_seconds": 29.66,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "8d79945fb81f650175f5889fd507c1fe9816adc450fcc194d5f2a4ec91929af0",
+    "path": "reading-audio/day5-r2-6153735de60bb9aa-8d79945fb81f6501.mp3",
+    "duration_seconds": 33.1,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "d2f3373b4b9a9a9b927d6d34f6512499aee9c7c31d0b6999ad42142090ab0f43",
-    "reading_verified": true
+    "reading_verified": true,
+    "nemo_replacements": [
+      {
+        "surface": "抱く",
+        "spoken": "だく",
+        "count": 1
+      }
+    ],
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 5,
+    "phoneme_count": 321,
+    "phoneme_sha256": "37c7245f6eaac2d800a5a13e7869d12259c0927923ac2de50096ea2f15839b4d",
+    "query_sha256": "760712079cb4202dae0d1001dbddf5ffb51b753dd9d5813d1c92b454fe7acdbc"
   },
   {
     "day": 6,
@@ -297,12 +388,19 @@
       "へ=へ(助詞)"
     ],
     "source_sha256": "1c2c67ebd5a9de2f9ebfa26401be281740f91acc56937eafccb6c0d88cf32355",
-    "audio_sha256": "ce58a3f8a938c1c7db2b19636b6d180a69534904a65faee1f67fe97f55de1961",
-    "path": "reading-audio/day6-r1-1c2c67ebd5a9de2f-ce58a3f8a938c1c7.mp3",
-    "duration_seconds": 26.93,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "59ff4561b7afb46ead4360703f02594f8885dfc557a1c6d361ce8c06be65e21a",
+    "path": "reading-audio/day6-r1-1c2c67ebd5a9de2f-59ff4561b7afb46e.mp3",
+    "duration_seconds": 29.61,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "e436535fd3a63e8ffe65e22f52e874dfe07b9d3f5138e294cb4da1edec0bc0c3",
-    "reading_verified": true
+    "reading_verified": true,
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 4,
+    "phoneme_count": 298,
+    "phoneme_sha256": "5e637ea58acb09fad284ddc29766a7723484f06a6bc850b352ca4875c70726f0",
+    "query_sha256": "f607501cb76e491a1d65210772dc50bf5cb79b0e8bd166b92c8d8e15ecfd7ad6"
   },
   {
     "day": 6,
@@ -338,11 +436,30 @@
       }
     ],
     "source_sha256": "b440200c38fa77464a9207295723d8c3611faf12ed066715fd678aa58acfb331",
-    "audio_sha256": "5250c398b72ec58e23c694a11db0a2c815262a8c7061868a53344ec7b14050e7",
-    "path": "reading-audio/day6-r2-b440200c38fa7746-5250c398b72ec58e.mp3",
-    "duration_seconds": 26.77,
-    "engine": "Open JTalk / HTS Voice Mei",
+    "audio_sha256": "6da4838713c8460e6a912b7b84a855b54e7114f7250005dd6076dbbac9ddc49e",
+    "path": "reading-audio/day6-r2-b440200c38fa7746-6da4838713c8460e.mp3",
+    "duration_seconds": 29.13,
+    "engine": "VOICEVOX Nemo",
     "label_sha256": "d23adf93a078cf361cf4c52d18b5ebb2e7621bf3a74c9c880fe20db5113aa1b6",
-    "reading_verified": true
+    "reading_verified": true,
+    "nemo_replacements": [
+      {
+        "surface": "他の",
+        "spoken": "ほかの",
+        "count": 1
+      },
+      {
+        "surface": "分別",
+        "spoken": "ぶんべつ",
+        "count": 1
+      }
+    ],
+    "voice_style": 10006,
+    "speed_scale": 0.82,
+    "intonation_scale": 0.9,
+    "sentence_count": 4,
+    "phoneme_count": 289,
+    "phoneme_sha256": "aeec4a26e86dad1490a634e8c22e016b75e5cd6592aa757c097337afa70499e1",
+    "query_sha256": "1d6f3180cda449642227954e6fc470c310d9956492ebaca1dfcc9ec2710967a2"
   }
 ]

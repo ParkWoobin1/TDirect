@@ -40,10 +40,12 @@ records=json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() el
 assert len({(r["day"],r["reading"]) for r in records})==len(records), "Duplicate audio reading"
 record_by_id={(r["day"],r["reading"]):r for r in records}
 audio_files=[]
+credit_names=set()
 for d in days:
     for i,p in enumerate(d["reading"],1):
         p.pop("audio",None)
         p.pop("readingKana",None)
+        p.pop("audioEngine",None)
         r=record_by_id.get((d["day"],i))
         if not r or not r.get("reading_verified"):
             continue
@@ -58,15 +60,23 @@ for d in days:
         assert hashlib.sha256(audio.read_bytes()).hexdigest()==audio_hash, f"Audio hash mismatch: {rel}"
         p["readingKana"]=r["kana"]
         p["audio"]=rel.as_posix()
+        engine=r.get("engine","Open JTalk / HTS Voice Mei")
+        assert engine in ("VOICEVOX Nemo","Open JTalk / HTS Voice Mei"),f"Unknown voice engine: {engine}"
+        p["audioEngine"]=engine
+        if engine=="VOICEVOX Nemo":
+            assert r.get("phoneme_sha256") and r.get("query_sha256") and r.get("phoneme_count",0)>0
+            credit_names.add("LICENSE-Nemo.txt")
+        else:
+            credit_names.add("LICENSE-Mei.txt")
         target=out/rel
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(audio,target)
         audio_files.append(audio)
-credit=src/"reading-audio"/"LICENSE-Mei.txt"
-if audio_files:
+credits=[src/"reading-audio"/name for name in sorted(credit_names)]
+for credit in credits:
     assert credit.is_file()
     shutil.copyfile(credit,out/"reading-audio"/credit.name)
-version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)+b"".join(f.read_bytes() for f in audio_files)+(manifest.read_bytes() if manifest.exists() else b"")+(credit.read_bytes() if credit.exists() else b"")).hexdigest()[:16]
+version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)+b"".join(f.read_bytes() for f in audio_files)+(manifest.read_bytes() if manifest.exists() else b"")+b"".join(credit.read_bytes() for credit in credits)).hexdigest()[:16]
 (out/"daily-lessons.json").write_text(json.dumps({"schema":1,"days":days},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 for name in names[:3]:
     content=(src/name).read_text(encoding="utf-8").replace("__JLPT_BUILD_ID__",version)

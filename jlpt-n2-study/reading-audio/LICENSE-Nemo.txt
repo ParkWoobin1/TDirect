@@ -1,0 +1,8 @@
+Audio credit: VOICEVOX Nemo
+https://voicevox.hiroshiba.jp/nemo/term/
+Core: VOICEVOX CORE 0.17.2, Nemo voice 6 (style 10006).
+Narration is machine-generated from reviewed original educational passages.
+Use of these recordings is subject to the official VOICEVOX Nemo terms and
+VOICEVOX voice model/ONNX Runtime terms. Keep the VOICEVOX Nemo attribution
+when using or sharing the audio. The terms disallow machine-learning use.
+No rights to the underlying voice model are granted or redistributed here.
