@@ -1277,59 +1277,85 @@ function dictionaryHTML(){
  return '<dialog class="di-dictionary" aria-labelledby="di-dict-title"><div class="di-dict-head"><div id="di-dict-title" class="di-dict-word" lang="ja"></div><form method="dialog"><button type="submit" autofocus>닫기 ×</button></form></div><div class="di-dict-form"></div><div class="di-dict-row"><span class="di-dict-label">요미카타 (원형)</span><span lang="ja" data-dict-reading></span></div><div class="di-dict-row"><span class="di-dict-label">한국어 뜻</span><span data-dict-meaning></span></div><div class="di-dict-row"><span class="di-dict-label">한국식 한자 훈음</span><span data-dict-hanja></span></div></dialog>';
 }
 let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",warning="";
- // Read only original Japanese passage text, not the questions or answer explanations.
+ // Prefer verified, pre-rendered Japanese narration tied to the exact passage text.
  const canSpeak=!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function";
  const synth=canSpeak?window.speechSynthesis:null;
+ const canPlayAudio=typeof window.Audio==="function";
  let activeSpeech=null,audioNotice=null,voiceRate=1;
  const speedOptions=[[0.75,"0.75배 (천천히)"],[1,"1.0배 (보통)"],[1.2,"1.2배 (빠르게)"]];
+ function recording(d,i){
+  const path=d?.reading?.[i]?.audio;
+  return typeof path==="string"&&/^reading-audio\/day\d+-r[12]-[a-f0-9]{16}\.mp3$/.test(path)?path:null;
+ }
+ function playbackMode(d,i){return recording(d,i)&&canPlayAudio?"recording":canSpeak?"device":null;}
+ function playbackLabel(d,i){return playbackMode(d,i)==="recording"?"▶ 일본어 AI 낭독":"▶ 기기 음성 듣기";}
  function audioHTML(i,d){
-  const active=activeSpeech?.day===d.day&&activeSpeech?.index===i;
+  const active=activeSpeech?.day===d.day&&activeSpeech?.index===i,available=!!playbackMode(d,i);
   const msg=audioNotice?.day===d.day&&audioNotice?.index===i?audioNotice.text:"";
-  return '<div class="di-audio" data-audio-index="'+i+'" aria-label="독해 '+(i+1)+' 음성"><button type="button" class="di-audio-play" data-di="speech-play" data-passage="'+i+'" aria-pressed="'+active+'" '+(!canSpeak||active?'disabled':'')+'>▶ 일본어 듣기</button><button type="button" data-di="speech-stop" data-passage="'+i+'" '+(!active?'disabled':'')+'>■ 정지</button><label class="di-audio-speed">속도 <select data-di-speed="'+i+'" aria-label="독해 '+(i+1)+' 재생 속도" '+(!canSpeak?'disabled':'')+'>'+speedOptions.map(([v,label])=>'<option value="'+v+'" '+(v===voiceRate?'selected':'')+'>'+label+'</option>').join("")+'</select></label><p class="di-audio-status" role="status" aria-live="polite">'+esc(!canSpeak?"이 브라우저는 기기 음성 재생을 지원하지 않습니다.":msg)+'</p></div>';
+  return '<div class="di-audio" data-audio-index="'+i+'" aria-label="독해 '+(i+1)+' 음성"><button type="button" class="di-audio-play" data-di="speech-play" data-passage="'+i+'" aria-pressed="'+active+'" '+(!available||active?'disabled':'')+'>'+esc(playbackLabel(d,i))+'</button><button type="button" data-di="speech-stop" data-passage="'+i+'" '+(!active?'disabled':'')+'>■ 정지</button><label class="di-audio-speed">속도 <select data-di-speed="'+i+'" aria-label="독해 '+(i+1)+' 재생 속도" '+(!available?'disabled':'')+'>'+speedOptions.map(([v,label])=>'<option value="'+v+'" '+(v===voiceRate?'selected':'')+'>'+label+'</option>').join("")+'</select></label><p class="di-audio-status" role="status" aria-live="polite">'+esc(!available?"이 브라우저는 음성 재생을 지원하지 않습니다.":msg)+'</p></div>';
  }
  function updateAudioUI(){
   const d=getDay();if(!d)return;
   app.querySelectorAll(".di-audio").forEach(el=>{
-   const index=Number(el.dataset.audioIndex),active=activeSpeech?.day===d.day&&activeSpeech.index===index;
+   const index=Number(el.dataset.audioIndex),active=activeSpeech?.day===d.day&&activeSpeech.index===index,available=!!playbackMode(d,index);
    const play=el.querySelector('[data-di="speech-play"]'),stop=el.querySelector('[data-di="speech-stop"]'),speed=el.querySelector("[data-di-speed]"),status=el.querySelector(".di-audio-status");
-   play.disabled=!canSpeak||active;play.setAttribute("aria-pressed",String(active));stop.disabled=!active;
-   play.textContent=active?"재생 중":"▶ 일본어 듣기";
-   speed.disabled=!canSpeak;speed.value=String(voiceRate);
-   status.textContent=!canSpeak?"이 브라우저는 기기 음성 재생을 지원하지 않습니다.":audioNotice?.day===d.day&&audioNotice.index===index?audioNotice.text:"";
+   play.disabled=!available||active;play.setAttribute("aria-pressed",String(active));stop.disabled=!active;
+   play.textContent=active?"재생 중":playbackLabel(d,index);
+   speed.disabled=!available;speed.value=String(voiceRate);
+   status.textContent=!available?"이 브라우저는 음성 재생을 지원하지 않습니다.":audioNotice?.day===d.day&&audioNotice.index===index?audioNotice.text:"";
   });
+ }
+ function releaseSpeech(run){
+  if(run?.audio){try{run.audio.pause();run.audio.currentTime=0;}catch(e){}}
+  else if(run&&synth){try{synth.cancel();}catch(e){}}
  }
  function stopSpeech(showNotice=false){
   const previous=activeSpeech;activeSpeech=null;audioNotice=showNotice&&previous?{day:previous.day,index:previous.index,text:"재생을 정지했습니다."}:null;
-  if(synth&&previous)try{synth.cancel();}catch(e){}
-  updateAudioUI();
+  releaseSpeech(previous);updateAudioUI();
  }
  function failSpeech(run,msg){
   if(activeSpeech!==run)return;
   activeSpeech=null;audioNotice={day:run.day,index:run.index,text:msg};
-  try{synth.cancel();}catch(e){}
-  updateAudioUI();
+  releaseSpeech(run);updateAudioUI();
+ }
+ function finishSpeech(run){
+  if(activeSpeech!==run)return;
+  activeSpeech=null;audioNotice={day:run.day,index:run.index,text:"재생 완료 · 다시 듣기를 눌러 반복할 수 있습니다."};updateAudioUI();
+ }
+ function playRecording(d,index,path){
+  const run={day:d.day,index,rate:voiceRate,audio:null};
+  activeSpeech=run;audioNotice={day:d.day,index,text:"AI 낭독 음성을 준비하는 중…"};updateAudioUI();
+  try{
+   const audio=new window.Audio(path);run.audio=audio;
+   audio.preload="auto";audio.playbackRate=run.rate;
+   audio.onplaying=()=>{if(activeSpeech===run){audioNotice={day:run.day,index:run.index,text:"AI 일본어 낭독 중 · "+run.rate+"배"};updateAudioUI();}};
+   audio.onended=()=>finishSpeech(run);
+   audio.onerror=()=>failSpeech(run,"낭독 파일을 불러올 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.");
+   const p=audio.play();if(p&&typeof p.catch==="function")p.catch(()=>failSpeech(run,"음성 재생에 실패했습니다. 인터넷 연결과 기기 소리 설정을 확인하세요."));
+  }catch(e){failSpeech(run,"낭독 재생을 시작할 수 없습니다.");}
  }
  function japaneseVoice(){
   const voices=synth.getVoices()||[];
   const ja=voices.filter(v=>/^ja(?:[-_]|$)/i.test(String(v.lang||"")));
-  return {voice:ja.find(v=>v.default&&v.localService)||ja.find(v=>v.localService)||ja[0]||null,loaded:voices.length>0};
+  return {voice:ja.find(v=>/neural|natural|premium|enhanced|高品質/i.test(v.name||""))||ja.find(v=>v.default&&v.localService)||ja.find(v=>v.localService)||ja[0]||null,loaded:voices.length>0};
  }
  function speakPassage(d,index){
-  if(!canSpeak||!Number.isInteger(index)||index<0||index>=d.reading.length)return;
+  if(!Number.isInteger(index)||index<0||index>=d.reading.length||!playbackMode(d,index))return;
   const passage=d.reading[index].text;if(typeof passage!=="string"||!passage.trim())return;
   stopSpeech(false);
-  // Queue complete sentences during the user click to avoid long-utterance cutoffs.
+  if(playbackMode(d,index)==="recording"){playRecording(d,index,recording(d,index));return;}
+  // New DAYs without a generated recording still have explicitly labelled device playback.
   const pieces=(passage.match(/[^。！？!?]+(?:[。！？!?]+[」』）】”’]*)?|[。！？!?]+/gu)||[passage]).map(s=>s.trim()).filter(Boolean);
   const run={day:d.day,index,rate:voiceRate,utterances:[],remaining:pieces.length};
-  activeSpeech=run;audioNotice={day:d.day,index,text:"일본어 음성을 준비하는 중…"};updateAudioUI();
+  activeSpeech=run;audioNotice={day:d.day,index,text:"기기 일본어 음성을 준비하는 중…"};updateAudioUI();
   try{
    const {voice,loaded}=japaneseVoice();
    if(loaded&&!voice){failSpeech(run,"일본어 음성이 설치되어 있지 않습니다. 기기 음성 설정에서 일본어를 추가한 뒤 다시 재생하세요.");return;}
    run.utterances=pieces.map(text=>{
     const u=new window.SpeechSynthesisUtterance(text);
     u.lang="ja-JP";if(voice)u.voice=voice;u.rate=run.rate;u.pitch=1;u.volume=1;
-    u.onstart=()=>{if(activeSpeech===run){audioNotice={day:run.day,index:run.index,text:"일본어 지문 재생 중 · "+run.rate+"배"};updateAudioUI();}};
-    u.onend=()=>{if(activeSpeech!==run)return;run.remaining--;if(run.remaining===0){activeSpeech=null;audioNotice={day:run.day,index:run.index,text:"재생 완료 · 다시 듣기를 눌러 반복할 수 있습니다."};updateAudioUI();}};
+    u.onstart=()=>{if(activeSpeech===run){audioNotice={day:run.day,index:run.index,text:"기기 일본어 음성 재생 중 · "+run.rate+"배"};updateAudioUI();}};
+    u.onend=()=>{if(activeSpeech!==run)return;run.remaining--;if(run.remaining===0)finishSpeech(run);};
     u.onerror=e=>{if(activeSpeech!==run)return;failSpeech(run,e.error==="language-unavailable"||e.error==="voice-unavailable"?"일본어 음성을 사용할 수 없습니다. 기기의 일본어 음성 설정을 확인하세요.":"음성 재생에 실패했습니다. 기기의 음성 설정과 소리 상태를 확인하세요.");};
     return u;
    });
@@ -1356,7 +1382,7 @@ function render(){
  let content='<p class="di-hint">매일 어휘 20개를 암기하고, 그 20개가 들어간 독해 2지문을 읽은 뒤 문법 문제를 풉니다. 정답은 '+qs.length+'문제 모두 제출한 뒤 공개됩니다.</p><div class="di-top"><label for="di-day">학습일</label><select id="di-day">'+data.slice().reverse().map(x=>'<option value="'+x.day+'" '+(x.day===d.day?'selected':'')+'>DAY '+x.day+' · '+esc(x.date)+(progress.days[String(x.day)]?.graded?' · 채점 완료':'')+'</option>').join("")+'</select><button data-di="latest">최신 DAY</button><button data-di="reset">선택 DAY 다시 풀기</button></div>';
  content+='<div class="di-metric" role="status">'+(s.graded?'점수 '+correct+' / '+qs.length+' ('+Math.round(correct/qs.length*100)+'점) · 아래에서 해설 확인':'DAY '+d.day+' · '+done+' / '+qs.length+'문제 선택 완료 · 채점 전 정답 비공개')+'</div>'+(loadNote?'<p class="di-hint">'+esc(loadNote)+'</p>':'')+(warning?'<p class="di-hint">'+esc(warning)+'</p>':'');
  content+='<div class="di-section"><h3>1. 핵심 어휘 20개 (30분)</h3><button data-di="hide">'+(hide?'읽기·뜻 보이기':'읽기·뜻 가리기')+'</button><div class="di-vocab">'+d.vocab.map(v=>'<div class="di-word"><b lang="ja">'+esc(v[0])+'</b><span lang="ja">'+(hide?'—':esc(v[1]))+'</span><span>'+(hide?'—':esc(v[2]))+'</span></div>').join("")+'</div></div>';
- content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3><p class="di-hint">밑줄 친 단어를 누르면 요미카타·한국어 뜻·한자 훈음을 확인할 수 있습니다. 정답과 전체 해석은 채점 후 공개됩니다. 일본어 듣기는 기기의 일본어 음성을 사용합니다.</p>';
+ content+='<div class="di-section"><h3>2. N2 독해 2지문·4문제 (30분)</h3><p class="di-hint">밑줄 친 단어를 누르면 요미카타·한국어 뜻·한자 훈음을 확인할 수 있습니다. 정답과 전체 해석은 채점 후 공개됩니다. AI 일본어 낭독을 제공하며, 낭독 파일이 없는 DAY는 기기 음성으로 들을 수 있습니다.</p>';
  d.reading.forEach((p,i)=>{
   content+='<h4>독해 '+(i+1)+' · '+esc(p.title)+'</h4>'+audioHTML(i,d)+'<div class="di-reading" lang="ja">'+passageHTML(p,d)+'</div>';
   p.questions.forEach((q,j)=>{content+=questionHTML({id:"r"+i+"-"+j,...q},s,i*2+j+1)});
@@ -1370,7 +1396,7 @@ function render(){
 }
 app.addEventListener("change",e=>{
   if(e.target.id==="di-day"){stopSpeech(false);selected=Number(e.target.value);hide=false;render();return;}
-  if(e.target.matches("[data-di-speed]")){const rate=Number(e.target.value);if(!speedOptions.some(([v])=>v===rate))return;voiceRate=rate;if(activeSpeech){audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"속도 변경은 다음 재생부터 적용됩니다."};}updateAudioUI();}
+  if(e.target.matches("[data-di-speed]")){const rate=Number(e.target.value);if(!speedOptions.some(([v])=>v===rate))return;voiceRate=rate;if(activeSpeech){if(activeSpeech.audio){activeSpeech.rate=rate;activeSpeech.audio.playbackRate=rate;audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"AI 일본어 낭독 중 · "+rate+"배"};}else{audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"기기 음성의 속도 변경은 다음 재생부터 적용됩니다."};}}updateAudioUI();}
  });
  panel.addEventListener("toggle",()=>{if(!panel.open)stopSpeech(false);});
  window.addEventListener("pagehide",()=>stopSpeech(false));

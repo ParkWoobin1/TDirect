@@ -33,7 +33,21 @@ for f in daily_files:
         days.append(d)
 days.sort(key=lambda d:d["day"])
 assert days and len({d["date"] for d in days})==len(days) and [d["day"] for d in days]==list(range(1,len(days)+1)), "Daily lesson dates/IDs must be unique and sequential"
-version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)).hexdigest()[:16]
+# A recording is usable only when its filename matches the current original Japanese passage.
+audio_files=[]
+for d in days:
+    for i,p in enumerate(d["reading"],1):
+        p.pop("audio",None)
+        text_hash=hashlib.sha256(p["text"].encode("utf-8")).hexdigest()[:16]
+        rel=pathlib.Path("reading-audio")/f"day{d['day']}-r{i}-{text_hash}.mp3"
+        audio=src/rel
+        if audio.is_file() and audio.stat().st_size>0:
+            p["audio"]=rel.as_posix()
+            target=out/rel
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(audio,target)
+            audio_files.append(audio)
+version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)+b"".join(f.read_bytes() for f in audio_files)).hexdigest()[:16]
 (out/"daily-lessons.json").write_text(json.dumps({"schema":1,"days":days},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 for name in names[:3]:
     content=(src/name).read_text(encoding="utf-8").replace("__JLPT_BUILD_ID__",version)
