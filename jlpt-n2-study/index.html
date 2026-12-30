@@ -1285,14 +1285,14 @@ let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",war
  const speedOptions=[[0.75,"0.75배 (천천히)"],[1,"1.0배 (보통)"],[1.2,"1.2배 (빠르게)"]];
  function recording(d,i){
   const path=d?.reading?.[i]?.audio;
-  return typeof path==="string"&&/^reading-audio\/day\d+-r[12]-[a-f0-9]{16}\.mp3$/.test(path)?path:null;
+  return typeof path==="string"&&/^reading-audio\/day\d+-r[12]-[a-f0-9]{16}-[a-f0-9]{16}\.mp3$/.test(path)?path:null;
  }
- function playbackMode(d,i){return recording(d,i)&&canPlayAudio?"recording":canSpeak?"device":null;}
- function playbackLabel(d,i){return playbackMode(d,i)==="recording"?"▶ 일본어 AI 낭독":"▶ 기기 음성 듣기";}
+ function playbackMode(d,i){return recording(d,i)&&canPlayAudio?"recording":canSpeak&&typeof d?.reading?.[i]?.readingKana==="string"?"device":null;}
+ function playbackLabel(d,i){return playbackMode(d,i)==="recording"?"▶ 일본어 낭독 (읽기 검증)":"▶ 기기 음성 듣기";}
  function audioHTML(i,d){
   const active=activeSpeech?.day===d.day&&activeSpeech?.index===i,available=!!playbackMode(d,i);
   const msg=audioNotice?.day===d.day&&audioNotice?.index===i?audioNotice.text:"";
-  return '<div class="di-audio" data-audio-index="'+i+'" aria-label="독해 '+(i+1)+' 음성"><button type="button" class="di-audio-play" data-di="speech-play" data-passage="'+i+'" aria-pressed="'+active+'" '+(!available||active?'disabled':'')+'>'+esc(playbackLabel(d,i))+'</button><button type="button" data-di="speech-stop" data-passage="'+i+'" '+(!active?'disabled':'')+'>■ 정지</button><label class="di-audio-speed">속도 <select data-di-speed="'+i+'" aria-label="독해 '+(i+1)+' 재생 속도" '+(!available?'disabled':'')+'>'+speedOptions.map(([v,label])=>'<option value="'+v+'" '+(v===voiceRate?'selected':'')+'>'+label+'</option>').join("")+'</select></label><p class="di-audio-status" role="status" aria-live="polite">'+esc(!available?"이 브라우저는 음성 재생을 지원하지 않습니다.":msg)+'</p></div>';
+  return '<div class="di-audio" data-audio-index="'+i+'" aria-label="독해 '+(i+1)+' 음성"><button type="button" class="di-audio-play" data-di="speech-play" data-passage="'+i+'" aria-pressed="'+active+'" '+(!available||active?'disabled':'')+'>'+esc(playbackLabel(d,i))+'</button><button type="button" data-di="speech-stop" data-passage="'+i+'" '+(!active?'disabled':'')+'>■ 정지</button><label class="di-audio-speed">속도 <select data-di-speed="'+i+'" aria-label="독해 '+(i+1)+' 재생 속도" '+(!available?'disabled':'')+'>'+speedOptions.map(([v,label])=>'<option value="'+v+'" '+(v===voiceRate?'selected':'')+'>'+label+'</option>').join("")+'</select></label><p class="di-audio-status" role="status" aria-live="polite">'+esc(!available?"검증된 일본어 음성이 아직 준비되지 않았거나 이 브라우저에서 재생할 수 없습니다.":msg)+'</p>'+(recording(d,i)?'<small class="di-audio-credit" style="font-size:10px;color:#64748b;width:100%">HTS Voice Mei · MMDAgent Project Team, Nagoya Institute of Technology © 2009–2013 · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></small>':'')+'</div>';
  }
  function updateAudioUI(){
   const d=getDay();if(!d)return;
@@ -1302,7 +1302,7 @@ let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",war
    play.disabled=!available||active;play.setAttribute("aria-pressed",String(active));stop.disabled=!active;
    play.textContent=active?"재생 중":playbackLabel(d,index);
    speed.disabled=!available;speed.value=String(voiceRate);
-   status.textContent=!available?"이 브라우저는 음성 재생을 지원하지 않습니다.":audioNotice?.day===d.day&&audioNotice.index===index?audioNotice.text:"";
+   status.textContent=!available?"검증된 일본어 음성이 아직 준비되지 않았거나 이 브라우저에서 재생할 수 없습니다.":audioNotice?.day===d.day&&audioNotice.index===index?audioNotice.text:"";
   });
  }
  function releaseSpeech(run){
@@ -1324,11 +1324,11 @@ let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",war
  }
  function playRecording(d,index,path){
   const run={day:d.day,index,rate:voiceRate,audio:null};
-  activeSpeech=run;audioNotice={day:d.day,index,text:"AI 낭독 음성을 준비하는 중…"};updateAudioUI();
+  activeSpeech=run;audioNotice={day:d.day,index,text:"검증된 일본어 낭독을 준비하는 중…"};updateAudioUI();
   try{
    const audio=new window.Audio(path);run.audio=audio;
    audio.preload="auto";audio.playbackRate=run.rate;
-   audio.onplaying=()=>{if(activeSpeech===run){audioNotice={day:run.day,index:run.index,text:"AI 일본어 낭독 중 · "+run.rate+"배"};updateAudioUI();}};
+   audio.onplaying=()=>{if(activeSpeech===run){audioNotice={day:run.day,index:run.index,text:"검증된 일본어 낭독 중 · "+run.rate+"배"};updateAudioUI();}};
    audio.onended=()=>finishSpeech(run);
    audio.onerror=()=>failSpeech(run,"낭독 파일을 불러올 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.");
    const p=audio.play();if(p&&typeof p.catch==="function")p.catch(()=>failSpeech(run,"음성 재생에 실패했습니다. 인터넷 연결과 기기 소리 설정을 확인하세요."));
@@ -1341,7 +1341,7 @@ let data=[],selected=null,hide=false,progress={schema:1,days:{}},loadNote="",war
  }
  function speakPassage(d,index){
   if(!Number.isInteger(index)||index<0||index>=d.reading.length||!playbackMode(d,index))return;
-  const passage=d.reading[index].text;if(typeof passage!=="string"||!passage.trim())return;
+  const passage=d.reading[index].readingKana||d.reading[index].text;if(typeof passage!=="string"||!passage.trim())return;
   stopSpeech(false);
   if(playbackMode(d,index)==="recording"){playRecording(d,index,recording(d,index));return;}
   // New DAYs without a generated recording still have explicitly labelled device playback.
@@ -1396,7 +1396,7 @@ function render(){
 }
 app.addEventListener("change",e=>{
   if(e.target.id==="di-day"){stopSpeech(false);selected=Number(e.target.value);hide=false;render();return;}
-  if(e.target.matches("[data-di-speed]")){const rate=Number(e.target.value);if(!speedOptions.some(([v])=>v===rate))return;voiceRate=rate;if(activeSpeech){if(activeSpeech.audio){activeSpeech.rate=rate;activeSpeech.audio.playbackRate=rate;audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"AI 일본어 낭독 중 · "+rate+"배"};}else{audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"기기 음성의 속도 변경은 다음 재생부터 적용됩니다."};}}updateAudioUI();}
+  if(e.target.matches("[data-di-speed]")){const rate=Number(e.target.value);if(!speedOptions.some(([v])=>v===rate))return;voiceRate=rate;if(activeSpeech){if(activeSpeech.audio){activeSpeech.rate=rate;activeSpeech.audio.playbackRate=rate;audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"검증된 일본어 낭독 중 · "+rate+"배"};}else{audioNotice={day:activeSpeech.day,index:activeSpeech.index,text:"기기 음성의 속도 변경은 다음 재생부터 적용됩니다."};}}updateAudioUI();}
  });
  panel.addEventListener("toggle",()=>{if(!panel.open)stopSpeech(false);});
  window.addEventListener("pagehide",()=>stopSpeech(false));

@@ -33,21 +33,40 @@ for f in daily_files:
         days.append(d)
 days.sort(key=lambda d:d["day"])
 assert days and len({d["date"] for d in days})==len(days) and [d["day"] for d in days]==list(range(1,len(days)+1)), "Daily lesson dates/IDs must be unique and sequential"
-# A recording is usable only when its filename matches the current original Japanese passage.
+# Use only independently checked readings and content-addressed MP3 files.
+# Legacy recordings are retained in git for rollback, not published.
+manifest=src/"reading-audio"/"readings.json"
+records=json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
+assert len({(r["day"],r["reading"]) for r in records})==len(records), "Duplicate audio reading"
+record_by_id={(r["day"],r["reading"]):r for r in records}
 audio_files=[]
 for d in days:
     for i,p in enumerate(d["reading"],1):
         p.pop("audio",None)
-        text_hash=hashlib.sha256(p["text"].encode("utf-8")).hexdigest()[:16]
-        rel=pathlib.Path("reading-audio")/f"day{d['day']}-r{i}-{text_hash}.mp3"
+        p.pop("readingKana",None)
+        r=record_by_id.get((d["day"],i))
+        if not r or not r.get("reading_verified"):
+            continue
+        original_hash=hashlib.sha256(p["text"].encode("utf-8")).hexdigest()
+        assert r["source_sha256"]==original_hash, f"Stale audio reading: DAY {d['day']} R{i}"
+        assert r["kana"] and p["text"].count("。")==r["kana"].count("。")
+        audio_hash=r["audio_sha256"]
+        assert len(audio_hash)==64 and all(c in "0123456789abcdef" for c in audio_hash)
+        rel=pathlib.Path("reading-audio")/f"day{d['day']}-r{i}-{original_hash[:16]}-{audio_hash[:16]}.mp3"
+        assert r["path"]==rel.as_posix() and (src/rel).is_file(), f"Missing reviewed MP3: {rel}"
         audio=src/rel
-        if audio.is_file() and audio.stat().st_size>0:
-            p["audio"]=rel.as_posix()
-            target=out/rel
-            target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(audio,target)
-            audio_files.append(audio)
-version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)+b"".join(f.read_bytes() for f in audio_files)).hexdigest()[:16]
+        assert hashlib.sha256(audio.read_bytes()).hexdigest()==audio_hash, f"Audio hash mismatch: {rel}"
+        p["readingKana"]=r["kana"]
+        p["audio"]=rel.as_posix()
+        target=out/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(audio,target)
+        audio_files.append(audio)
+credit=src/"reading-audio"/"LICENSE-Mei.txt"
+if audio_files:
+    assert credit.is_file()
+    shutil.copyfile(credit,out/"reading-audio"/credit.name)
+version=hashlib.sha256(b"".join((src/n).read_bytes() for n in names)+b"".join(f.read_bytes() for f in daily_files)+b"".join(f.read_bytes() for f in audio_files)+(manifest.read_bytes() if manifest.exists() else b"")+(credit.read_bytes() if credit.exists() else b"")).hexdigest()[:16]
 (out/"daily-lessons.json").write_text(json.dumps({"schema":1,"days":days},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 for name in names[:3]:
     content=(src/name).read_text(encoding="utf-8").replace("__JLPT_BUILD_ID__",version)
